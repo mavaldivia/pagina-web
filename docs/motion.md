@@ -1,0 +1,98 @@
+# Lenguaje de motion del blog
+
+Borrador v1 (2026-12-11). Sale de 7 capturas de Dot CSV en `docs/referencias/dotcsv/` (solo locales, no se versionan por ser de terceros) y de lo que dije al verlas: me gusta la esencia de todas, y lo que une a las 7 es cómo se ven las cosas. Las capturas son imágenes fijas, así que lo visual está bastante claro y el movimiento (ritmo, curvas, duraciones) todavía no. Eso queda marcado como `[Mauricio: ...]` y es lo que falta para cerrar `[M1]`.
+
+## Principio
+
+Lo que me gusta de las animaciones de Dot CSV es que te cuentan una historia en simple. Ayudan mucho a entender de qué te está hablando y acompañan bien la historia.
+
+Lo que implica para el blog (lectura mía, por confirmar):
+
+- La animación va al servicio de lo que el texto explica. Cada movimiento corresponde a un paso de la explicación.
+- Las figuras aparecen en el orden en que se cuenta la idea, igual que en la cadena del café (2 y 3): primero el camino hacia adelante, después el retroceso.
+- Lo que no ayuda a entender no se anima. Esto pesa más en las animaciones explicativas de los posts (`[M5]`) que en la portada o en la interfaz.
+
+## Términos
+
+- **Easing**: la curva que dice cómo acelera y frena un movimiento. Un `ease-out` parte rápido y frena suave al final.
+- **Glow**: el brillo suave alrededor de un trazo o de un punto.
+- **Tracking**: el espacio entre letras. "Tracking amplio" son letras bien separadas.
+- **HUD**: interfaz de datos superpuesta, tipo panel de instrumentos.
+
+## Referencias
+
+Las nombro por la hora de la captura, porque los archivos conservan el nombre original.
+
+1. 3.11.37 p.m.: red neuronal con la fórmula ∂C/∂w. Fondo negro, trazo blanco fino con glow, un camino resaltado con un color por peso. La fórmula va en serif tipo LaTeX, con cada símbolo de un color. "Coste" en rosa con tracking amplio.
+2. 3.13.57 p.m.: cadena del café (cultivo, fábrica, envío, café, video, error) hacia adelante. Fondo blanco, íconos planos en círculos de colores saturados con sombra larga, etiquetas en mayúsculas con tracking amplio, flechas negras simples.
+3. 3.14.14 p.m.: la misma cadena en retroceso (backpropagation). Los pulgares abajo crecen de a uno, las flechas se invierten en rojo oscuro y lo que ya pasó se desvanece.
+4. 3.14.33 p.m.: esfera de moléculas con estelas de luz. Render 3D con vidrio y partículas, amarillo y blanco sobre negro.
+5. 3.14.57 p.m.: matriz de atención. Celdas en tonos de azul con el valor dentro, brackets a los lados, fuente monoespaciada, desenfoque leve en los bordes.
+6. 3.15.48 p.m.: robot de líneas dentro de la cúpula "sandbox". Trazo blanco fino, acentos naranja y azul con glow, texto monoespaciado.
+7. 3.16.00 p.m.: "01 ESPACIO LATENTE". HUD inclinado en perspectiva, sans más mono, tarjetas con borde fino redondeado, barras de probabilidad en cian y azul.
+
+Dónde está cada una (videos en `docs/referencias/videos/`, que no se suben a git):
+
+- Video 1, `eNIqz_noix8` (Backpropagation, 11:21): la 1 (red con ∂C/∂w) entre 5:21 y 5:41, la 2 se construye entre 7:03 y 7:14, la 3 (pulgares viajando hacia atrás) está entre 9:29 y 9:41, y la 4 (esfera 3D) entre 10:23 y 10:40.
+- Video 2, `Kp_RD-ceai8` (La IA es cada vez más difícil de controlar, 26:21): la 5 (matriz de atención) hacia 4:50, la 7 (espacio latente) hacia 11:28 y la 6 (robot en la cúpula) desde 19:26.
+
+El detalle de cada escena, la estructura de la historia de los dos videos y las medidas están en `docs/referencias/analisis_dotcsv.md`.
+
+## Lenguaje visual (lectura desde las capturas, por confirmar)
+
+- Fondo oscuro como base. La excepción es la cadena del café (2 y 3), con fondo blanco y color plano. `[Mauricio: ¿el modo claro del blog se parece más a esa?]`
+- Trazo fino y limpio, con glow suave y sin rellenos pesados (1, 5, 6, 7).
+- Un color de acento por idea y el resto en blanco o gris. Los acentos que aparecen son azul, ámbar, naranja, cian y rosa coral.
+- Tipografía monoespaciada para datos y etiquetas, y sans o serif para títulos. Las etiquetas van en mayúsculas con tracking amplio (1, 2, 7).
+- Los números reales se muestran dentro de la figura: valores en las celdas (5), probabilidades en las barras (7).
+- Las figuras se construyen por partes: se resalta un camino y lo anterior se desvanece (1 y 3).
+
+## Movimiento
+
+Las capturas solo muestran la construcción por partes (3). El resto sale de medir el video 1 (sección siguiente). Lo que queda abierto es lo que me toca decidir a mí.
+
+- Ritmo general: medido en el video 1 (ver abajo). `[Mauricio: ¿te parece bien ese ritmo para el blog, o más lento?]`
+- Cómo entran los elementos: de a uno, en el orden de la explicación, sin rebote (ver abajo). `[Mauricio: ¿sin rebote te gusta?]`
+- Easing: entran rápido y frenan largo; los cambios de cámara parten lento, aceleran y frenan (ver abajo). `[Mauricio: ...]`
+- Duraciones típicas de una entrada y de una transición de página: la entrada, cerca de 1 s (ver abajo); la transición de página no tiene referencia en el video. `[Mauricio: ...]`
+- Qué se anima siempre y qué se deja quieto: parte de la respuesta está en el Principio (se anima lo que ayuda a entender). `[Mauricio: ¿y en la interfaz, fuera de los posts?]`
+
+Con `prefers-reduced-motion` activo, todo esto se reemplaza por cambios de estado sin movimiento (regla del proyecto, ver `CLAUDE.md`).
+
+## Mediciones del video 1 (Backpropagation, `eNIqz_noix8`)
+
+El video va a 30 fps, así que cada medida tiene una precisión de unos 0,03 s. El método: sacar los cuadros con ffmpeg, aislar cada elemento por color y medir su tamaño o su posición en cada cuadro. El progreso va de 0 (parte) a 1 (llega).
+
+Entrada de un elemento (el ícono de pulgar abajo al inicio de la cadena, 7:03):
+- Crece 1,4 veces su tamaño (84 a 117 px en un cuadro de 960 de ancho).
+- Llega a la mitad a los 0,2 s, al 90 % a los 0,7 s y a lo suyo a los 1,0 s. Parte muy rápido y frena largo.
+- No pasa de 1,01, o sea que no hay rebote.
+- La curva que mejor calza es un `ease-out` fuerte: quint, quart o expo (error de 0,01 en la escala de progreso). En GSAP sería `power4.out` o `expo.out`, con una duración de 1,0 s.
+
+Ritmo de la cadena del café (hacia adelante, 7:03 a 7:14):
+- Los elementos entran uno a uno, a ritmo de la narración. Café X entra a los 7:06, café Y y Z a los 7:08,5 (2,4 s después), envío a los 7:11,5, fábrica a los 7:12,3 (0,8 s después) y cultivo a los 7:13,3 (1,0 s después).
+- Hay solapes cortos: fábrica empieza a entrar (7:12,4) cuando envío todavía está terminando de crecer (llega a su tamaño final en 7:12,8). Los intervalos de arriba son entre inicios de entrada.
+
+Movimiento de cámara en el retroceso (9:26):
+- El diagrama se desplaza de a saltos, no de forma continua: 89 px (un 9 % del ancho) en 0,8 s, y después queda quieto varios segundos mientras la narración explica.
+- La velocidad hace una campana: 1,3, 3,7, 5,0, 5,5, 5,5, 4,7, 3,2 y 1,1 px por cuadro. Es un `ease-in-out` simétrico (en GSAP, `power2.inOut` o `sine.inOut`).
+
+Lo que se ve en los cuadros del retroceso (sin medir):
+- Las flechas se invierten y pasan a rojo oscuro.
+- Un recuadro punteado agrupa los nodos que se analizan juntos (la columna de cafés).
+- Los nodos que ya no importan se desvanecen a casi transparentes (video y error).
+- Los pulgares aparecen chicos y crecen en cada nodo, de derecha a izquierda.
+
+Del video 2 (estilo oscuro con glow) se midió poco: el pulso de brillo del robot dura unos 0,93 s por ciclo, y en la escena de la matriz la cámara se desplaza hacia la izquierda entre 4:48,5 y 4:49,8 y luego una lupa entra, se centra y se hace zoom en 4:50 a 4:52 (detalle en `analisis_dotcsv.md`). No se midió todavía la entrada de los paneles con brillo.
+
+Límites: las curvas salen de un solo tipo de animación (íconos planos sobre blanco). Valen como punto de partida y hay que confirmarlas viéndolas correr.
+
+## Fuera del sistema en código
+
+La referencia 4 es un render 3D y no sale con GSAP. La guardo como inspiración para una pieza hecha en After Effects, por ejemplo el hero (`[M4]`, `[M6]`).
+
+## Para cerrar `[M1]`
+
+- Tus notas de movimiento de la sección anterior.
+- Si tienes el link de alguna con el timestamp, me ayuda a ubicar cómo se mueve.
+- Confirmar o corregir la lectura visual.

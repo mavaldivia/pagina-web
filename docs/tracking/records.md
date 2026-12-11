@@ -10,3 +10,12 @@ Claude: Armó el perfil de voz transversal `_contexto_global/voz_y_estilo.md` de
 Mauricio: Se definió como una persona que no es experta en nada, adicta al aprendizaje, un eterno aprendiz que a veces no sabe por dónde entrar a un tema y lo asume como desafío.
 Claude: Lo registró en `perfil.md` ("Cómo se define"), en la sección "Postura" de `voz_y_estilo.md`, en el `CLAUDE.md` y en las decisiones del blog. Dejó un primer borrador de "Sobre mí" con solo sus palabras y la nota de que LinkedIn sigue con sus reglas. Pendiente: repo público o privado para `[F1]` y luego `[F1]` y `[F2]`.
 (Cierre: 2026-12-11 14:48)
+
+## SECCIÓN 2
+Mauricio: Eligió la sección Motion en `/todos` y preguntó si ya existía el scaffolding de la página. Dejó 7 capturas de Dot CSV como referencia de `[M1]`, dijo que le gusta la esencia de todas (un mix de cómo se ven las cosas) y pidió moverlas al proyecto. Agregó el principio: te cuenta una historia en simple y las animaciones ayudan a entender de qué habla.
+Claude: Respondió que el scaffolding no existe (`[F2]` pendiente). Movió las capturas a `docs/referencias/dotcsv/` y escribió el borrador `docs/motion.md` (principio, términos, lenguaje visual, placeholders `[Mauricio: ...]`).
+Mauricio: Preguntó cómo delegar el estudio del estilo de Dot CSV y qué hacen ffmpeg y opencv. Decidió descargar dos videos, me dejó instalar lo necesario, pasó los links y pidió tomar todo el contexto posible en un md detallado, guardando los scripts.
+Claude: Instaló ffmpeg, yt-dlp y un venv con opencv y numpy. Descargó los dos videos (git-ignorados), extrajo cortes, transcripción, paletas y mediciones de easing, duración y paneo. Ubicó las 7 capturas en los videos y corrigió dos errores propios (captura 1 sí estaba; tiempos de retroceso). Dejó `docs/referencias/analisis_dotcsv.md` (345 líneas), `tools/motion/` con 7 scripts y README, y propuso tokens de movimiento (GSAP) en `docs/motion.md`.
+Mauricio: Pidió "si o si" agregar las capturas al `.gitignore`, ya que el repo es público y son contenido de terceros.
+Claude: Agregó `docs/referencias/dotcsv/` al `.gitignore` junto a `videos/`, verificó con `git check-ignore` y anotó en `motion.md` que son solo locales. `[M1]` queda pendiente: faltan las notas de Mauricio (ritmo, rebote, curva, escenas favoritas, brillo en móvil).
+(Cierre: 2026-12-11 18:25)

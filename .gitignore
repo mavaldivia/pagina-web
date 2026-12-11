@@ -18,3 +18,7 @@ CLAUDE.local.md
 .DS_Store
 .idea/
 .vscode/
+
+# Material de referencia de terceros (videos y capturas, solo para análisis local)
+docs/referencias/videos/
+docs/referencias/dotcsv/
