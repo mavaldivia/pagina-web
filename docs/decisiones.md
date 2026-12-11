@@ -1,0 +1,70 @@
+# Decisiones técnicas
+
+Log de qué se eligió, por qué, y qué alternativas se descartaron.
+Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesión 1.
+
+---
+
+## 2026-12-11 — Framework: Astro + Tailwind
+
+**Elegido**: Astro + TypeScript + Tailwind, con posts en Markdown/MDX y deploy en Vercel.
+**Razón**: es un sitio de contenido; Astro da carga rápida, RSS y SEO casi gratis, y permite islas React puntuales para demos interactivas.
+**Descartado**: Next.js + MDX; SPA React generada con Lovable.
+**Por qué se descartó**: Next.js es más pesado de lo que un blog necesita; la SPA tiene SEO débil y deja los posts atados a la UI.
+
+## 2026-12-11 — Bilingüe ES/EN desde el inicio
+
+**Elegido**: cada post existe en español e inglés, con selector de idioma; español es el idioma por defecto.
+**Razón**: más alcance, sobre todo en ML/IA.
+**Descartado**: solo español; posts sueltos en inglés sin traducción obligatoria.
+**Por qué se descartó**: Mauricio prefiere la estructura bilingüe completa desde el inicio, aunque duplique el trabajo de escritura.
+
+## 2026-12-11 — Contenido: categorías fijas + tags
+
+**Elegido**: 5-6 categorías estables en el menú (trabajo, finanzas, ML e IA, libros, etc.) y tags libres para cruzar temas. Los libros llevan campos propios (autor, estado leyendo/leído, nota).
+**Razón**: el visitante nuevo entiende de qué trata el blog y los temas se pueden cruzar.
+**Descartado**: solo tags; mini-sitios por tema con diseño propio.
+**Por qué se descartó**: solo tags oculta la estructura del blog; los mini-sitios cuestan demasiado diseño para una primera versión (se pueden retomar para libros más adelante).
+
+## 2026-12-11 — Dirección visual: minimalista, original, con motion graphics
+
+**Elegido**: sitio minimalista y original con animaciones tipo After Effects (referencia de estilo: los motion graphics de Dot CSV en YouTube e Instagram) en portada/hero, dentro de los posts, y en transiciones y scroll.
+**Razón**: la identidad visual es parte del objetivo del blog.
+**Descartado**: diseño editorial estático; partir de un diseño externo en Lovable o Canva.
+**Por qué se descartó**: no cumple el deseo de movimiento; el diseño externo exige reescritura para encajar con Astro.
+
+## 2026-12-11 — Producción de animaciones: mixto
+
+**Elegido**: piezas de identidad (hero y similares) hechas por Mauricio en After Effects y exportadas a Lottie; animaciones explicativas de los posts escritas en código con GSAP + SVG/Canvas.
+**Razón**: las piezas de identidad se benefician de la línea de tiempo visual; las explicativas deben vivir versionadas en el repo y ser editables sin After Effects.
+**Descartado**: todo en código; todo en After Effects.
+**Por qué se descartó**: todo en código pierde el control visual en piezas de identidad; todo en After Effects depende de licencia y tiempo de diseño por cada animación de post, y Claude no puede operar After Effects.
+
+---
+
+## 2026-12-11 — Postura del blog: eterno aprendiz
+
+**Elegido**: el blog se escribe desde la postura de alguien que no es experto en nada y está siempre aprendiendo; cuenta lo que va viendo y por dónde entró a cada tema.
+**Razón**: así lo define Mauricio, y calza con el objetivo de dejar por escrito lo que ve día a día.
+**Descartado**: tono de autoridad o experto.
+**Por qué se descartó**: no refleja cómo se ve a sí mismo y haría sonar los textos a otra persona.
+
+---
+
+## 2026-12-11 — La voz del blog es la de Mauricio (transversal)
+
+**Elegido**: todo texto escrito para el blog suena a Mauricio. El perfil de voz es transversal a todos sus proyectos y a todo lo que Claude genere (informes, documentación, presentaciones, artifacts) y vive en `_contexto_global/voz_y_estilo.md`; se afina con su feedback y con muestras de textos suyos.
+**Razón**: el blog es personal; si suena a IA pierde el sentido.
+**Descartado**: definir un tono propio solo para este proyecto.
+**Por qué se descartó**: Mauricio pidió que valga en general, para LinkedIn, documentos y cualquier otro texto.
+
+---
+
+## 2026-12-11 — Repositorio público
+
+**Elegido**: un solo repo de GitHub, público, para todo el sitio (rama por defecto `main`).
+**Razón**: Mauricio lo definió así; el blog es público y el código no guarda secretos.
+**Descartado**: repo privado; esquema de dos repos (privado + público).
+**Por qué se descartó**: el sitio no tiene nada que separar. Como es público, no se commitean secretos ni información confidencial de Sodimac (ver `[T1]`).
+
+---

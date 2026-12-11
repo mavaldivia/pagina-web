@@ -1,0 +1,20 @@
+# Dependencias y build (Astro)
+node_modules/
+dist/
+.astro/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Overrides personales de Claude
+CLAUDE.local.md
+
+# Vercel
+.vercel/
+
+# Sistema y editores
+.DS_Store
+.idea/
+.vscode/
