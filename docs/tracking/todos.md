@@ -12,9 +12,6 @@
 
 ### Fundamentos
 
-- [ ] **[F1] Repo y control de versiones**: `git init` y repo GitHub nuevo para el proyecto (un proyecto = un repo). (I:6 C:1 H:9 → 7.35)
-  - Claude: `git init`, `.gitignore` y primer commit (hecho 2026-12-11, rama `main`).
-  - Mauricio: crear el repo público en GitHub (decidido: público) y pasarme la URL para conectar el remote y hacer el primer push.
 - [ ] **[F2] Scaffolding Astro + Tailwind + TypeScript**: proyecto base con ESLint + Prettier; completar la sección Comandos de `CLAUDE.md` con los reales. (I:8 C:2 H:10 → 4.47) `[dep: F1]`
   - Claude: crear el proyecto, configurar y verificar que `dev` y `build` corren.
 - [ ] **[F4] Content collections**: `posts` (título, fecha, categoría, tags, idioma, borrador) y `libros` (autor, estado leyendo/leído, nota). Definir las 5-6 categorías fijas. (I:8 C:3 H:9 → 2.83) `[dep: F2]`
