@@ -129,3 +129,13 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: la página aparte deja la portada liviana para el hero de `[M4]`. Los enlaces de los posts apuntan a `/{lang}/posts/{slug}/`, que crea `[C2]`; hoy no se ve ninguno porque el único post es un borrador. Nombrar la empresa se puede agregar después con una línea; sacarla de un repo público y de lo ya indexado es más difícil.
 **Descartado**: "Sobre mí" como bloque de la portada; dejar los últimos posts fuera hasta `[C2]`; nombrar Sodimac y el cargo.
 **Por qué se descartó**: el bloque alarga la portada y aprieta el hero; sin el componente habría que volver a tocar la portada en `[C2]`. Nombrar la empresa queda abierto: depende de la política de comunicación de Sodimac, que Mauricio debe revisar.
+
+---
+
+## 2026-12-12 — Deploy en Vercel: sitio estático sin adaptador, Node según Vercel
+
+**Elegido**: proyecto de Vercel conectado al repo `mavaldivia/pagina-web` (plan Hobby), `main` como producción y previews automáticos para el resto de las ramas. Salida estática de Astro (`dist/`), sin `@astrojs/vercel` ni `vercel.json`; Vercel detecta el framework y usa `npm run build`. Node 26.x, el valor que Vercel dejó por defecto y el mismo que usamos en local.
+**Razón**: el blog no tiene backend ni render en servidor, así que un adaptador no aporta nada. El redirect de `/` a `/es/` lo genera Astro como página estática.
+**Descartado**: agregar el adaptador de Vercel; fijar Node en `22.x`.
+**Por qué se descartó**: el adaptador solo hace falta con funciones o SSR (cambio de arquitectura que se discute antes). Fijar Node no resolvía ningún problema: el build pasa con 26.x.
+**Nota**: un push a una rama cuyo commit ya está desplegado no genera preview; hace falta un commit nuevo.

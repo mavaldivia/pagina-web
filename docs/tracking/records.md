@@ -69,3 +69,10 @@ Claude: explicó los riesgos (política de comunicación de la empresa, confusi�
 Mauricio: pidió levantar el servidor y luego corregir "UC" en vez de "PUC" y quitar "en edX".
 Claude: el servidor ya corría en 4321 y respondía 200 en las 4 rutas; aplicó las dos correcciones en ES y EN. Al guardar, movió [C1] a `done.md` (sección Contenido) y lo sacó de `todos.md`; quedan pendientes confirmar el URL de LinkedIn (sacado de sus postulaciones) y decidir si se nombra Sodimac.
 (Cierre: 2026-12-12 00:10)
+
+## SECCIÓN 10
+Mauricio: Eligió la sección Deploy y trabajar [D1] (Deploy en Vercel). Preguntó si importar desde GitHub o desde el PC, y después pidió que Claude buscara su Vercel abierto, revisara que lo hizo bien y hiciera lo que faltaba.
+Claude: Verificó la dependencia F2 y que `npm run build` pasa (salida estática, sin adaptador). Le explicó los pasos para importar desde GitHub, no desde el PC, para tener previews por rama. En su Vercel (Chrome) confirmó el proyecto `pagina-web` conectado a `mavaldivia/pagina-web`, framework Astro con valores por defecto, Node 26.x, deploy de producción Ready, y las 4 páginas y el redirect de `/` cargando bien.
+Mauricio: Autorizó subir una rama temporal para probar los previews por rama.
+Claude: Una rama sobre el mismo commit que producción no generó preview; agregó un commit vacío solo en `test/preview-vercel` y Vercel generó el deploy Preview. Borró la rama (remota y local) y dejó `main` intacto. Cerró D1: lo movió de `todos.md` a `done.md` (nueva sección Deploy) y registró la decisión en `docs/decisiones.md`. D2 queda desbloqueado.
+(Cierre: 2026-12-12 12:23)

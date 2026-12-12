@@ -45,9 +45,6 @@
 
 ### Deploy
 
-- [ ] **[D1] Deploy en Vercel**: proyecto conectado al repo, con previews por rama. (I:8 C:2 H:6 → 3.46) `[dep: F2]`
-  - Claude: configuración y verificación del build.
-  - Mauricio: conectar la cuenta de Vercel con el repo.
 - [ ] **[D2] Nombre del blog y dominio**. (I:6 C:2 H:5 → 2.74)
   - Mauricio: decidir el nombre y comprar el dominio.
   - Claude: apuntar el dominio en Vercel `[dep: D1]`.

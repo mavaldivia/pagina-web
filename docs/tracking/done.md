@@ -15,6 +15,10 @@
 
 - [x] **[C1] Portada y "Sobre mí"** (2026-12-12): portada con presentación breve, últimos 3 posts del idioma (`LatestPosts.astro`, con estado vacío hasta que haya posts publicados) y enlaces a LinkedIn y GitHub (`src/lib/links.ts`); "Sobre mí" en `/{lang}/about/` con enlace en la cabecera. Textos en `src/i18n/ui.ts`: primer borrador de Claude desde `perfil.md` y `voz_y_estilo.md`, corregido por Mauricio ("UC" en vez de "PUC", sin "en edX"). El trabajo actual aparece como rol genérico, sin nombrar la empresa. `build`, `lint` y `format:check` verificados, y los últimos posts probados con un post temporal ya borrado. Decisión en `docs/decisiones.md`. Pendiente menor: confirmar que el URL de LinkedIn (sacado de sus postulaciones) sea el correcto, y decidir si se nombra Sodimac tras revisar su política de comunicación.
 
+### Deploy
+
+- [x] **[D1] Deploy en Vercel** (2026-12-12): proyecto `pagina-web` importado desde `mavaldivia/pagina-web` por Mauricio, con `main` como producción en `pagina-web-nine-ivory.vercel.app` (URL provisoria hasta `[D2]`). Framework Astro con los valores por defecto, salida estática sin adaptador, Node 26.x. Verificadas en producción las 4 páginas (`/es/`, `/en/` y los dos "Sobre mí") y el redirect de `/`. Previews por rama probados con una rama temporal (`test/preview-vercel`, ya borrada): un push con commit nuevo genera su deploy Preview aparte de producción. Decisión en `docs/decisiones.md`.
+
 ### Motion
 
 - [x] **[M1] Referencias de animación** (2026-12-11): 7 capturas de Dot CSV, análisis de 2 videos (`docs/referencias/analisis_dotcsv.md`, scripts en `tools/motion/`) y lenguaje de motion en `docs/motion.md`. Las decisiones de movimiento y el método de creación (8 pasos) los fijó Claude por delegación de Mauricio; son provisionales hasta ver una animación corriendo.
