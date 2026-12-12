@@ -1,7 +1,15 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
 <button
   type="button"
   id="theme-toggle"
-  aria-label="Cambiar entre modo claro y oscuro"
+  aria-label={label}
   class="inline-flex size-8 items-center justify-center rounded-full border border-line text-fg transition-colors hover:border-muted"
 >
   <svg

@@ -21,6 +21,7 @@
 
 ## Convenciones
 - Posts y textos de interfaz en ES y EN; nombres de variables, funciones y archivos en inglés
+- i18n: rutas `/es/` y `/en/`; textos de interfaz en `src/i18n/ui.ts`. Un post y su traducción comparten nombre de archivo (`src/content/posts/es/x.md` ↔ `src/content/posts/en/x.md`); el idioma sale de la carpeta
 - Componentes en PascalCase (`.astro` / `.tsx`), archivos en kebab-case
 - Export nombrado en TypeScript (no default export)
 - Categorías fijas + tags libres; los libros llevan campos propios (autor, estado, nota). Categorías: `work`, `finance`, `ml-ai`, `algorithms`, `books` (`src/lib/categories.ts`); colecciones en `src/content.config.ts`

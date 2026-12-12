@@ -6,7 +6,7 @@ No soy experto en nada; soy adicto a aprender. Por eso los posts cuentan lo que 
 
 ## Estado
 
-Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la tipografía, la paleta y el modo claro y oscuro. La página de inicio es una muestra de diseño y todavía no hay posts. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
+Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la tipografía, la paleta, el modo claro y oscuro y las rutas en español e inglés (`/es/` y `/en/`) con selector de idioma. La página de inicio es una muestra de diseño y todavía no hay posts. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
 
 ## Qué va a tener
 

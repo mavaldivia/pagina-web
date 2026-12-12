@@ -3,12 +3,15 @@ import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 
+import type { Lang } from '../i18n/ui';
+
 interface Props {
   title?: string;
-  lang?: 'es' | 'en';
+  lang: Lang;
+  translations?: Partial<Record<Lang, string>>;
 }
 
-const { title = 'Blog', lang = 'es' } = Astro.props;
+const { title = 'Blog', lang, translations } = Astro.props;
 ---
 
 <html lang={lang}>
@@ -28,7 +31,7 @@ const { title = 'Blog', lang = 'es' } = Astro.props;
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
-    <Header />
+    <Header lang={lang} translations={translations} />
     <main class="mx-auto w-full max-w-page flex-1 px-6 py-12">
       <slot />
     </main>

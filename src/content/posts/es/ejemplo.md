@@ -3,7 +3,6 @@ title: '[Mauricio: título del post]'
 date: 2026-12-11
 category: ml-ai
 tags: [ejemplo]
-lang: es
 draft: true
 ---
 

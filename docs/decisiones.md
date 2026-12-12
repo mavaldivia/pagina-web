@@ -32,7 +32,16 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: ML e IA se pisan mucho, así que juntas cada categoría tiene más posts que mostrar; 5 queda dentro del rango fijado antes. La nota es opcional porque un libro que se está leyendo todavía no tiene.
 **Descartado**: 6 categorías con ML e IA separadas; 4 categorías con una sola `tech`.
 **Por qué se descartó**: separar ML de IA obliga a decidir en cuál cae cada post; `tech` queda demasiado ancha para servir de menú.
-**Pendiente**: el vínculo entre un post y su traducción se define en `[F3]`; la reseña enlazada a cada libro, en `[C3]`.
+**Pendiente**: la reseña enlazada a cada libro, en `[C3]`. El vínculo entre un post y su traducción quedó resuelto en `[F3]` (ver la decisión de i18n).
+
+---
+
+## 2026-12-11 — i18n: rutas con prefijo en ambos idiomas y traducción por nombre de archivo
+
+**Elegido**: i18n nativo de Astro con `/es/` y `/en/` (`prefixDefaultLocale: true`) y `/` redirigiendo a `/es/`. Textos de interfaz en `src/i18n/ui.ts` (diccionario tipado: si falta una clave en inglés, el tipo lo marca). Un post y su traducción comparten nombre de archivo (`src/content/posts/es/x.md` ↔ `src/content/posts/en/x.md`), así que el slug es el mismo en los dos idiomas y la ruta de un post es `/{lang}/posts/{slug}/`. El idioma de un post sale de la carpeta, por eso se quitó el campo `lang` del schema. Si falta la traducción, el selector lleva a la portada del otro idioma.
+**Razón**: es lo más simple para un blog que parte con pocos posts, y no hay un campo extra que mantener ni que pueda quedar desalineado con la carpeta.
+**Descartado**: vincular por `translationKey` en el frontmatter; mantener el campo `lang` además de la carpeta.
+**Por qué se descartó**: `translationKey` permite slugs distintos por idioma (mejor SEO y lectura) pero suma un campo que validar; migrar a él después es mecánico, así que se retoma si se quieren slugs traducidos. `lang` más carpeta eran dos fuentes de verdad para el mismo dato.
 
 ---
 

@@ -12,9 +12,6 @@
 
 ### Fundamentos
 
-- [ ] **[F3] Esquema de i18n ES/EN**: rutas por idioma (`/es/`, `/en/`), selector de idioma, textos de interfaz traducidos y vínculo entre un post y su traducción. (I:8 C:4 H:9 → 2.12) `[dep: F2]`
-  - Claude: proponer el esquema (decisión de arquitectura: 2 opciones con tradeoff) y, con acuerdo, implementarlo.
-
 ### Contenido
 
 - [ ] **[C5] Post de prueba en ES y EN**: un post real en cada idioma para validar el flujo de punta a punta. (I:5 C:1 H:7 → 5.92) `[dep: F3, F4]`

@@ -53,3 +53,10 @@ Mauricio: pidió `/todos main` (sección Fundamentos) y eligió trabajar en F5, 
 Claude: verificó que F2 estaba cerrada y propuso dos opciones con tradeoff: A (Inter + JetBrains Mono, acento azul) y B (Newsreader + mono, acento coral), recomendando A. Implementó `BaseLayout`, cabecera, pie y botón de tema, con tokens en `src/styles/global.css` (neutros, acento azul, cuatro acentos extra para las figuras, modo claro/oscuro según el sistema). Fuentes autoalojadas con `@fontsource-variable`.
 Claude: reemplazó `index.astro` por una muestra de diseño provisoria y revisó los dos modos en el navegador; lint, build y formato pasan. Registró la decisión en `docs/decisiones.md` y movió F5 a `done.md`. Quedan provisorios los enlaces de categorías, el selector de idioma y el nombre del blog (`[F3]`, `[C2]`, `[D2]`).
 (Cierre: 2026-12-11 22:55)
+
+## SECCIÓN 8
+Mauricio: pidió `/todos main` (sección Fundamentos), eligió trabajar en F3 (i18n ES/EN) y, entre las dos opciones de vínculo post-traducción, eligió la A.
+Claude: verificó que F2 estaba cerrada, mostró las labores de F3 y propuso dos opciones: A (traducción por nombre de archivo, slug igual en ambos idiomas) y B (`translationKey` en el frontmatter, slugs por idioma), recomendando A.
+Claude: implementó el i18n nativo de Astro con `/es/` y `/en/` y `/` redirigiendo a `/es/`, textos de interfaz tipados en `src/i18n/ui.ts` (con los nombres de las categorías), selector ES · EN en la cabecera y helpers de traducción de posts en `src/i18n/posts.ts`. Movió la portada provisoria a `src/pages/[lang]/index.astro` y quitó el campo `lang` del schema de `posts` (el idioma sale de la carpeta).
+Claude: verificó con `build`, `lint` y `format:check`, y con posts temporales (borrados después) que el selector lleva al post traducido o a la portada del otro idioma si falta. Registró la decisión en `docs/decisiones.md`, sumó la convención a `CLAUDE.md` y movió F3 a `done.md`. La portada de muestra sigue en español en `/en/` hasta `[C1]`.
+(Cierre: 2026-12-11 23:08)
