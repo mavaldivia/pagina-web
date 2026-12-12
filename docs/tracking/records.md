@@ -32,3 +32,11 @@ Mauricio: invocó `/todos` y eligió la sección Transversal. Después tomó `[T
 Claude: mostró las secciones con pendientes y los próximos TO DOs de Transversal (solo quedaban 2). Escribió la política en `CLAUDE.md` (Convenciones), la agregó a `docs/decisiones.md`, movió `[T1]` de `todos.md` a `done.md` y corrigió la referencia a `[T1]` en la decisión del repo público.
 Claude: añadió por su cuenta que la regla aplica también a código, capturas y notas porque el repo es público; quedó avisado para que Mauricio lo saque si no lo quiere. En Transversal queda solo `[T2]` (calibrar la voz).
 (Cierre: 2026-12-11 21:53)
+
+## SECCIÓN 5
+Mauricio: Invocó `/todos main`, eligió `[F2]` (scaffolding) y dijo que es terreno desconocido y que espera ir aprendiendo lo necesario.
+Claude: Verificó que `[F1]` estaba cerrado y propuso los criterios de implementación: plantilla `minimal`, TypeScript `strict`, Tailwind v4 por `@tailwindcss/vite`, ESLint + Prettier, npm y proyecto en la raíz del repo. Creó el proyecto Astro 7, instaló todo y verificó `build`, `dev` (HTTP 200), `lint` y `format:check`. Completó la sección Comandos de `CLAUDE.md` y registró la decisión en `docs/decisiones.md`. Dejó anotada la vulnerabilidad moderada de `svgo` (dependencia de Astro) sin aplicar el arreglo, que bajaba Astro a la v5.
+Mauricio: Preguntó cómo ver la página, porque `localhost:4321` daba `ERR_CONNECTION_REFUSED`, y después dijo que se veía en blanco.
+Claude: Explicó que el servidor estaba detenido (lo había parado tras probarlo) y cómo levantarlo con `npm run dev`, o con `! npm run dev` en la sesión, y detenerlo con `npx astro dev stop`. Aclaró que el esqueleto solo muestra el título "Blog" y que el diseño viene en `[F5]` y `[C1]`.
+Claude: Al guardar, movió `[F2]` de `todos.md` a `done.md`. Siguiente en Fundamentos: `[F4]` (content collections).
+(Cierre: 2026-12-11 22:00)

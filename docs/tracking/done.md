@@ -5,6 +5,7 @@
 ### Fundamentos
 
 - [x] **[F1] Repo y control de versiones** (2026-12-11): `git init` en la rama `main`, `.gitignore`, `README.md` y repo público `mavaldivia/pagina-web` en GitHub creado con `gh`, con el primer push hecho.
+- [x] **[F2] Scaffolding Astro + Tailwind + TypeScript** (2026-12-11): proyecto Astro 7 (plantilla `minimal`, TypeScript `strict`) en la raíz del repo, con Tailwind v4 por `@tailwindcss/vite`, ESLint y Prettier. `dev`, `build`, `lint` y `format:check` verificados; sección Comandos de `CLAUDE.md` completa. Decisión en `docs/decisiones.md`; queda anotada la vulnerabilidad moderada de `svgo` (dependencia de Astro).
 
 ### Motion
 

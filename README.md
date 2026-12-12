@@ -6,7 +6,7 @@ No soy experto en nada; soy adicto a aprender. Por eso los posts cuentan lo que 
 
 ## Estado
 
-En planificación. Todavía no hay código. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
+Recién armado el esqueleto del sitio (Astro con Tailwind): una página con el título y nada más, sin diseño ni posts todavía. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
 
 ## Qué va a tener
 

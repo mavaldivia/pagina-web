@@ -84,3 +84,13 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: el tema le es desconocido y prefiere partir con un criterio razonable y ajustarlo viendo animaciones reales.
 **Descartado**: dejar `[M1]` abierto hasta que Mauricio opine sobre cada valor; animar sin guion previo.
 **Por qué se descartó**: bloquearía `[M2]` sin que haya nada que juzgar todavía; animar sin guion lleva a movimientos que no corresponden a un paso de la explicación.
+
+---
+
+## 2026-12-11 — Scaffolding: Tailwind v4 por Vite, npm y proyecto en la raíz
+
+**Elegido**: Astro con plantilla `minimal` y TypeScript `strict`; Tailwind v4 con el plugin `@tailwindcss/vite` (sin `tailwind.config.js`); npm como gestor; ESLint (`typescript-eslint` + `eslint-plugin-astro`) y Prettier (`prettier-plugin-astro` + `prettier-plugin-tailwindcss`); el proyecto vive en la raíz del repo, junto a `docs/` y `tools/`.
+**Razón**: es el camino documentado hoy por Astro y Tailwind; menos archivos de configuración y el repo es el sitio.
+**Descartado**: la integración `@astrojs/tailwind` (Tailwind v3); pnpm o yarn; proyecto en una subcarpeta.
+**Por qué se descartó**: la integración vieja no sigue a Tailwind v4; no hay motivo para un gestor distinto de npm; una subcarpeta agrega un nivel sin beneficio.
+**Pendiente**: `npm audit` marca una vulnerabilidad moderada en `svgo` (dependencia interna de Astro, solo en build). El arreglo propuesto baja Astro a la v5, así que no se aplica; se revisa cuando Astro actualice la dependencia.

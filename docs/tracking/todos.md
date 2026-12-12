@@ -12,8 +12,6 @@
 
 ### Fundamentos
 
-- [ ] **[F2] Scaffolding Astro + Tailwind + TypeScript**: proyecto base con ESLint + Prettier; completar la sección Comandos de `CLAUDE.md` con los reales. (I:8 C:2 H:10 → 4.47) `[dep: F1]`
-  - Claude: crear el proyecto, configurar y verificar que `dev` y `build` corren.
 - [ ] **[F4] Content collections**: `posts` (título, fecha, categoría, tags, idioma, borrador) y `libros` (autor, estado leyendo/leído, nota). Definir las 5-6 categorías fijas. (I:8 C:3 H:9 → 2.83) `[dep: F2]`
   - Claude: esquemas con Zod y un ejemplo de cada colección.
   - Mauricio: confirmar la lista de categorías.

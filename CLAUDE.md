@@ -12,7 +12,12 @@
 - **Deploy**: Vercel
 
 ## Comandos
-Pendientes: se completan con los reales del `package.json` al crear el proyecto (`[F2]` en `docs/tracking/todos.md`).
+- `npm install`: instala dependencias
+- `npm run dev`: servidor de desarrollo (Astro 7 lo deja en segundo plano; se detiene con `npx astro dev stop`)
+- `npm run build`: build de producción en `dist/`
+- `npm run preview`: sirve el build local
+- `npm run lint`: ESLint
+- `npm run format`: Prettier escribe los cambios (`format:check` solo revisa)
 
 ## Convenciones
 - Posts y textos de interfaz en ES y EN; nombres de variables, funciones y archivos en inglés
