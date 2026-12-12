@@ -139,3 +139,12 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: agregar el adaptador de Vercel; fijar Node en `22.x`.
 **Por qué se descartó**: el adaptador solo hace falta con funciones o SSR (cambio de arquitectura que se discute antes). Fijar Node no resolvía ningún problema: el build pasa con 26.x.
 **Nota**: un push a una rama cuyo commit ya está desplegado no genera preview; hace falta un commit nuevo.
+
+---
+
+## 2026-12-12 — Analítica: Vercel Analytics
+
+**Elegido**: `@vercel/analytics` con su componente de Astro (`<Analytics />`) en el `<head>` de `BaseLayout.astro`. Mide visitas y páginas sin cookies.
+**Razón**: el blog ya está en Vercel (plan Hobby), así que no suma cuenta ni servicio nuevo. Es lo mínimo que funciona.
+**Descartado**: Plausible.
+**Por qué se descartó**: es de pago o hay que alojarlo, y agrega un servicio más para un blog que recién parte. Si algún día se migra de plataforma, se cambia por Plausible.
