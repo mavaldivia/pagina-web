@@ -1,52 +1,37 @@
 ---
+import LatestPosts from '../../components/LatestPosts.astro';
+import ProfileLinks from '../../components/ProfileLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { languages, type Lang } from '../../i18n/ui';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
 
 export function getStaticPaths() {
   return languages.map((lang) => ({ params: { lang } }));
 }
 
 const lang = Astro.params.lang as Lang;
-
-// Muestra provisoria para revisar tipografía y paleta de [F5]; [C1] la reemplaza.
-const accents = [
-  { name: 'accent', bg: 'bg-accent' },
-  { name: 'amber', bg: 'bg-amber' },
-  { name: 'orange', bg: 'bg-orange' },
-  { name: 'cyan', bg: 'bg-cyan' },
-  { name: 'coral', bg: 'bg-coral' },
-];
+const t = useTranslations(lang);
 ---
 
-<BaseLayout lang={lang}>
-  <p class="label text-accent">Muestra de diseño</p>
-  <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
-    Título de página
+<BaseLayout lang={lang} title={t('home.title')}>
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+    {t('home.title')}
   </h1>
-  <h2 class="mt-12 text-2xl font-semibold tracking-tight">Título de sección</h2>
-  <div class="mt-4 max-w-reading space-y-4">
+  <div class="mt-6 max-w-reading space-y-4">
+    <p>{t('home.intro1')}</p>
+    <p>{t('home.intro2')}</p>
     <p>
-      Texto de ejemplo para ver el cuerpo en lectura larga: tamaño, interlineado
-      y ancho de columna. Aquí va una frase un poco más larga para comprobar
-      cómo se parte la línea en pantallas grandes y en el celular.
-    </p>
-    <p class="text-muted">
-      Texto secundario, para fechas, descripciones y notas al pie.{' '}
       <a
-        href="/"
+        href={`/${lang}/about/`}
         class="text-accent underline underline-offset-4 hover:no-underline"
       >
-        Un enlace
+        {t('home.about')}
       </a>
     </p>
-    <pre class="overflow-x-auto rounded-lg border border-line p-4 font-mono text-sm"><code>T_tot = 1000 + 24 * 7</code></pre>
   </div>
-  <div class="mt-12 flex flex-wrap gap-6">
-    {accents.map((a) => (
-      <div class="flex items-center gap-3">
-        <span class={`size-6 rounded-full ${a.bg}`} />
-        <span class="label text-muted">{a.name}</span>
-      </div>
-    ))}
+  <div class="mt-12 max-w-reading">
+    <LatestPosts lang={lang} />
+  </div>
+  <div class="mt-12">
+    <ProfileLinks />
   </div>
 </BaseLayout>

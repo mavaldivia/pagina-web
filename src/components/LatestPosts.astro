@@ -1,0 +1,51 @@
+---
+import { getCollection } from 'astro:content';
+import { postLang, postPath, postSlug } from '../i18n/posts';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+
+const posts = (await getCollection('posts', (p) => !p.data.draft))
+  .filter((p) => postLang(p) === lang)
+  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
+  .slice(0, 3);
+
+const formatDate = new Intl.DateTimeFormat(lang, {
+  dateStyle: 'medium',
+  timeZone: 'UTC',
+});
+---
+
+<section aria-labelledby="latest-posts">
+  <h2 id="latest-posts" class="text-2xl font-semibold tracking-tight">
+    {t('home.latest')}
+  </h2>
+  {posts.length === 0 ? (
+    <p class="mt-4 text-muted">{t('home.empty')}</p>
+  ) : (
+    <ul class="mt-4 divide-y divide-line border-y border-line">
+      {posts.map((post) => (
+        <li class="py-4">
+          <p class="label text-muted">
+            <time datetime={post.data.date.toISOString()}>
+              {formatDate.format(post.data.date)}
+            </time>
+            <span aria-hidden="true"> · </span>
+            {t(`category.${post.data.category}`)}
+          </p>
+          <a
+            href={postPath(lang, postSlug(post))}
+            class="mt-1 block font-medium transition-colors hover:text-accent"
+          >
+            {post.data.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  )}
+</section>

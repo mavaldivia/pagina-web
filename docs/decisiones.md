@@ -120,3 +120,12 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: la integración `@astrojs/tailwind` (Tailwind v3); pnpm o yarn; proyecto en una subcarpeta.
 **Por qué se descartó**: la integración vieja no sigue a Tailwind v4; no hay motivo para un gestor distinto de npm; una subcarpeta agrega un nivel sin beneficio.
 **Pendiente**: `npm audit` marca una vulnerabilidad moderada en `svgo` (dependencia interna de Astro, solo en build). El arreglo propuesto baja Astro a la v5, así que no se aplica; se revisa cuando Astro actualice la dependencia.
+
+---
+
+## 2026-12-11 — Portada y "Sobre mí": página aparte, últimos posts con estado vacío, trabajo sin nombrar la empresa
+
+**Elegido**: "Sobre mí" en página aparte (`/{lang}/about/`, mismo slug en los dos idiomas para que el selector de idioma funcione sin cambios) y enlace en la cabecera. La portada lleva una presentación breve, los 3 últimos posts publicados del idioma (`LatestPosts.astro`, con texto de estado vacío mientras no haya posts) y los enlaces a LinkedIn y GitHub (`src/lib/links.ts`). Los textos viven en `src/i18n/ui.ts`. El primer borrador lo escribió Claude desde `perfil.md` y `voz_y_estilo.md`; Mauricio lo revisa y corrige. El trabajo actual aparece como rol genérico ("datos, automatización e IA"), sin nombrar la empresa ni cifras.
+**Razón**: la página aparte deja la portada liviana para el hero de `[M4]`. Los enlaces de los posts apuntan a `/{lang}/posts/{slug}/`, que crea `[C2]`; hoy no se ve ninguno porque el único post es un borrador. Nombrar la empresa se puede agregar después con una línea; sacarla de un repo público y de lo ya indexado es más difícil.
+**Descartado**: "Sobre mí" como bloque de la portada; dejar los últimos posts fuera hasta `[C2]`; nombrar Sodimac y el cargo.
+**Por qué se descartó**: el bloque alarga la portada y aprieta el hero; sin el componente habría que volver a tocar la portada en `[C2]`. Nombrar la empresa queda abierto: depende de la política de comunicación de Sodimac, que Mauricio debe revisar.

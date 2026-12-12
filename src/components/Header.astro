@@ -17,7 +17,10 @@ const { lang, translations } = Astro.props;
 const t = useTranslations(lang);
 
 // Provisorio: [C2] crea las páginas de categoría.
-const nav = categories.map((c) => ({ href: '#', label: t(`category.${c}`) }));
+const nav = [
+  ...categories.map((c) => ({ href: '#', label: t(`category.${c}`) })),
+  { href: `/${lang}/about/`, label: t('nav.about') },
+];
 
 // Sin `translations` la página existe en los dos idiomas y basta con cambiar el prefijo.
 // Con `translations` (posts), si falta la traducción el selector lleva a la portada del otro idioma.

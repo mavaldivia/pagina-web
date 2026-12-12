@@ -1,0 +1,17 @@
+---
+import { profileLinks } from '../lib/links';
+---
+
+<ul class="flex flex-wrap gap-x-6 gap-y-2">
+  {profileLinks.map((link) => (
+    <li>
+      <a
+        href={link.href}
+        rel="me noopener"
+        class="label text-muted transition-colors hover:text-fg"
+      >
+        {link.name}
+      </a>
+    </li>
+  ))}
+</ul>

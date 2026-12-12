@@ -1,0 +1,30 @@
+---
+import ProfileLinks from '../../components/ProfileLinks.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages, useTranslations, type Lang } from '../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+---
+
+<BaseLayout lang={lang} title={t('about.title')}>
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+    {t('about.title')}
+  </h1>
+  <div class="mt-6 max-w-reading space-y-4">
+    <p>{t('about.p1')}</p>
+    <p>{t('about.p2')}</p>
+    <p>{t('about.p3')}</p>
+    <p class="text-muted">{t('about.p4')}</p>
+  </div>
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight">
+    {t('about.links')}
+  </h2>
+  <div class="mt-4">
+    <ProfileLinks />
+  </div>
+</BaseLayout>

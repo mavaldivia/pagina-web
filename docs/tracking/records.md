@@ -60,3 +60,12 @@ Claude: verificó que F2 estaba cerrada, mostró las labores de F3 y propuso dos
 Claude: implementó el i18n nativo de Astro con `/es/` y `/en/` y `/` redirigiendo a `/es/`, textos de interfaz tipados en `src/i18n/ui.ts` (con los nombres de las categorías), selector ES · EN en la cabecera y helpers de traducción de posts en `src/i18n/posts.ts`. Movió la portada provisoria a `src/pages/[lang]/index.astro` y quitó el campo `lang` del schema de `posts` (el idioma sale de la carpeta).
 Claude: verificó con `build`, `lint` y `format:check`, y con posts temporales (borrados después) que el selector lleva al post traducido o a la portada del otro idioma si falta. Registró la decisión en `docs/decisiones.md`, sumó la convención a `CLAUDE.md` y movió F3 a `done.md`. La portada de muestra sigue en español en `/en/` hasta `[C1]`.
 (Cierre: 2026-12-11 23:08)
+
+## SECCIÓN 9
+Mauricio: invocó `/todos main`; como Fundamentos ya no tenía pendientes, eligió Contenido. Preguntó cómo ver la página actual y pidió partir con [C5].
+Claude: mostró los 3 próximos de Contenido y explicó `npm run dev` (puerto 4321, `/es/` y `/en/`). [C5] quedó bloqueada por [T2] (voz sin calibrar), así que ofreció [T2] o [C1]; Mauricio eligió [C1].
+Mauricio: respondió las dudas de [C1]: "Sobre mí" en página aparte, últimos posts como componente con estado vacío, y que Claude escriba el borrador de los textos para que él lo corrija. Preguntó si nombrar Sodimac podía ser perjudicial.
+Claude: explicó los riesgos (política de comunicación de la empresa, confusión de fuente, repo público difícil de limpiar) y dejó el rol genérico sin empresa ni cifras. Implementó portada, `/{lang}/about/`, `LatestPosts.astro`, `ProfileLinks.astro`, `src/lib/links.ts`, textos ES/EN en `ui.ts` y enlace en la cabecera; `build`, `lint` y `format:check` verificados, con un post temporal ya borrado. Registró la decisión en `docs/decisiones.md`.
+Mauricio: pidió levantar el servidor y luego corregir "UC" en vez de "PUC" y quitar "en edX".
+Claude: el servidor ya corría en 4321 y respondía 200 en las 4 rutas; aplicó las dos correcciones en ES y EN. Al guardar, movió [C1] a `done.md` (sección Contenido) y lo sacó de `todos.md`; quedan pendientes confirmar el URL de LinkedIn (sacado de sus postulaciones) y decidir si se nombra Sodimac.
+(Cierre: 2026-12-12 00:10)
