@@ -1,6 +1,6 @@
 # Lenguaje de motion del blog
 
-Borrador v1 (2026-12-11). Sale de 7 capturas de Dot CSV en `docs/referencias/dotcsv/` (solo locales, no se versionan por ser de terceros) y de lo que dije al verlas: me gusta la esencia de todas, y lo que une a las 7 es cómo se ven las cosas. Las capturas son imágenes fijas, así que lo visual está bastante claro y el movimiento (ritmo, curvas, duraciones) todavía no. Eso queda marcado como `[Mauricio: ...]` y es lo que falta para cerrar `[M1]`.
+Borrador v1 (2026-12-11). Sale de 7 capturas de Dot CSV en `docs/referencias/dotcsv/` (solo locales, no se versionan por ser de terceros) y de lo que dije al verlas: me gusta la esencia de todas, y lo que une a las 7 es cómo se ven las cosas. Las capturas son imágenes fijas, así que lo visual está bastante claro y el movimiento (ritmo, curvas, duraciones) salió de medir los videos. Este tema me es desconocido, así que le delegué a Claude las decisiones de movimiento y el método de creación. Parto con eso y lo ajusto cuando vea las animaciones corriendo.
 
 ## Principio
 
@@ -40,7 +40,8 @@ El detalle de cada escena, la estructura de la historia de los dos videos y las 
 
 ## Lenguaje visual (lectura desde las capturas, por confirmar)
 
-- Fondo oscuro como base. La excepción es la cadena del café (2 y 3), con fondo blanco y color plano. `[Mauricio: ¿el modo claro del blog se parece más a esa?]`
+- Fondo oscuro como base. La excepción es la cadena del café (2 y 3), con fondo blanco y color plano.
+- El blog tiene modo claro y oscuro, así que las figuras usan variables de color y funcionan en los dos. En oscuro, trazo fino con glow (1, 5, 6, 7). En claro, color plano sobre fondo blanco, como la cadena del café (2 y 3).
 - Trazo fino y limpio, con glow suave y sin rellenos pesados (1, 5, 6, 7).
 - Un color de acento por idea y el resto en blanco o gris. Los acentos que aparecen son azul, ámbar, naranja, cian y rosa coral.
 - Tipografía monoespaciada para datos y etiquetas, y sans o serif para títulos. Las etiquetas van en mayúsculas con tracking amplio (1, 2, 7).
@@ -49,13 +50,14 @@ El detalle de cada escena, la estructura de la historia de los dos videos y las 
 
 ## Movimiento
 
-Las capturas solo muestran la construcción por partes (3). El resto sale de medir el video 1 (sección siguiente). Lo que queda abierto es lo que me toca decidir a mí.
+Valores iniciales (2026-12-11), decididos por Claude con mi visto bueno provisional. Los de las figuras explicativas salen de las mediciones de abajo; los de la interfaz no tienen referencia en el video y son una apuesta sobria. Se pasan a tokens en `[M2]`.
 
-- Ritmo general: medido en el video 1 (ver abajo). `[Mauricio: ¿te parece bien ese ritmo para el blog, o más lento?]`
-- Cómo entran los elementos: de a uno, en el orden de la explicación, sin rebote (ver abajo). `[Mauricio: ¿sin rebote te gusta?]`
-- Easing: entran rápido y frenan largo; los cambios de cámara parten lento, aceleran y frenan (ver abajo). `[Mauricio: ...]`
-- Duraciones típicas de una entrada y de una transición de página: la entrada, cerca de 1 s (ver abajo); la transición de página no tiene referencia en el video. `[Mauricio: ...]`
-- Qué se anima siempre y qué se deja quieto: parte de la respuesta está en el Principio (se anima lo que ayuda a entender). `[Mauricio: ¿y en la interfaz, fuera de los posts?]`
+- Entrada de una figura explicativa: 1,0 s, `power4.out`, sin rebote.
+- Entrada en la interfaz (cabecera, tarjetas, listas): 0,4 s, `power3.out`, solo opacidad y un desplazamiento de 12 px.
+- Orden: de a uno, en el orden de la explicación. En un post el ritmo lo pone el lector con el scroll, no un tiempo fijo.
+- Desplazamiento de la figura o de la cámara: 0,8 s, `power2.inOut`, y después queda quieta.
+- Transición de página: 0,3 s, fundido.
+- Qué se anima: lo que ayuda a entender (ver Principio). En la interfaz fuera de los posts, poco: la entrada al cargar, el hover y la transición de página. Nada en bucle, salvo quizás el pulso de brillo del hero (`[M4]`).
 
 Con `prefers-reduced-motion` activo, todo esto se reemplaza por cambios de estado sin movimiento (regla del proyecto, ver `CLAUDE.md`).
 
@@ -91,8 +93,19 @@ Límites: las curvas salen de un solo tipo de animación (íconos planos sobre b
 
 La referencia 4 es un render 3D y no sale con GSAP. La guardo como inspiración para una pieza hecha en After Effects, por ejemplo el hero (`[M4]`, `[M6]`).
 
-## Para cerrar `[M1]`
+## Método de creación
 
-- Tus notas de movimiento de la sección anterior.
-- Si tienes el link de alguna con el timestamp, me ayuda a ubicar cómo se mueve.
-- Confirmar o corregir la lectura visual.
+Para cada animación explicativa de un post (`[M5]`), de la idea a lo publicado. Las de interfaz usan solo los pasos 4 y 5.
+
+1. Idea en una frase: qué paso de la explicación ayuda a entender. Si no sale en una frase, o no ayuda a entender, no se anima.
+2. Guion de pasos, en texto y con números reales. Una lista numerada con qué aparece, en qué orden y qué dice el texto en ese momento. Ejemplo para el descenso de gradiente con f(x) = x² y tasa 0,25: "1. aparece la curva. 2. un punto en x = 4. 3. baja a x = 2. 4. baja a x = 1. 5. baja a x = 0,5". Cada bajada es x − 0,25 · 2x.
+3. Herramienta: código con GSAP + SVG por defecto. After Effects → Lottie solo para identidad o 3D (ver `docs/decisiones.md`).
+4. Boceto estático: el cuadro final de cada paso como SVG, con los colores y tipografías del sistema y un acento por idea. Acá se ve si la composición funciona, antes de mover nada.
+5. Animar: una timeline de GSAP por animación, con un tramo por paso del guion y los tokens de arriba. Sin valores sueltos.
+6. Revisión: la veo corriendo y comento qué paso se entiende mal o va muy rápido. Los ajustes se hacen sobre el mismo guion.
+7. Chequeos antes de publicar: `prefers-reduced-motion` (estado final sin movimiento y pasos con botón), móvil, modo claro y oscuro, y peso.
+8. El guion queda guardado junto a la animación. Si cambia un token, se anota acá.
+
+Quién hace qué: yo elijo el concepto (1) y doy el visto bueno (6). Claude propone la idea, escribe el guion y el código (2 a 5) y hace los chequeos (7).
+
+Todo lo de este archivo es provisional hasta ver la primera animación corriendo.

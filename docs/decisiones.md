@@ -68,3 +68,10 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Por qué se descartó**: el sitio no tiene nada que separar. Como es público, no se commitean secretos ni información confidencial de Sodimac (ver `[T1]`).
 
 ---
+
+## 2026-12-11 — Movimiento: valores iniciales y método de creación delegados
+
+**Elegido**: Mauricio delegó en Claude las decisiones de movimiento (ritmo, easing, duraciones, qué se anima) y el método de creación de animaciones. Valores y método quedan en `docs/motion.md`: entrada explicativa de 1,0 s con `power4.out` y sin rebote, entrada de interfaz de 0,4 s, transición de página en fundido de 0,3 s, y un método de 8 pasos (idea, guion con números, herramienta, boceto estático, timeline GSAP, revisión, chequeos, guion guardado).
+**Razón**: el tema le es desconocido y prefiere partir con un criterio razonable y ajustarlo viendo animaciones reales.
+**Descartado**: dejar `[M1]` abierto hasta que Mauricio opine sobre cada valor; animar sin guion previo.
+**Por qué se descartó**: bloquearía `[M2]` sin que haya nada que juzgar todavía; animar sin guion lleva a movimientos que no corresponden a un paso de la explicación.

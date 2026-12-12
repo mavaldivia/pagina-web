@@ -43,9 +43,6 @@
 
 > Estilo de referencia: motion graphics de Dot CSV (YouTube / Instagram). Debe ser original y minimalista. Mixto: piezas de identidad en After Effects→Lottie (Mauricio) y animaciones explicativas y de interfaz en código con GSAP.
 
-- [ ] **[M1] Referencias de animación**: elegir 3-5 animaciones concretas de Dot CSV que te gusten y decir qué te gusta de cada una (ritmo, formas, tipografía, color). (I:9 C:1 H:9 → 9.00)
-  - Mauricio: reunir los links y las notas.
-  - Claude: traducirlas a un lenguaje de movimiento propio (curvas, duraciones, formas) en `docs/`.
 - [ ] **[M2] Sistema de motion base**: GSAP, View Transitions de Astro, tokens de duración y easing, y respeto de `prefers-reduced-motion`. (I:8 C:4 H:9 → 2.12) `[dep: F5, M1]`
   - Claude: implementar.
 - [ ] **[M6] Integración Lottie**: componente que carga el JSON exportado de After Effects (Bodymovin) con carga diferida. (I:6 C:3 H:4 → 1.63) `[dep: M2]`

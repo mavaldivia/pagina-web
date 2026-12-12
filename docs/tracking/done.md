@@ -6,6 +6,10 @@
 
 - [x] **[F1] Repo y control de versiones** (2026-12-11): `git init` en la rama `main`, `.gitignore`, `README.md` y repo público `mavaldivia/pagina-web` en GitHub creado con `gh`, con el primer push hecho.
 
+### Motion
+
+- [x] **[M1] Referencias de animación** (2026-12-11): 7 capturas de Dot CSV, análisis de 2 videos (`docs/referencias/analisis_dotcsv.md`, scripts en `tools/motion/`) y lenguaje de motion en `docs/motion.md`. Las decisiones de movimiento y el método de creación (8 pasos) los fijó Claude por delegación de Mauricio; son provisionales hasta ver una animación corriendo.
+
 ### Transversal
 
 - [x] **Definición de arquitectura y archivos de contexto del proyecto** (2026-12-11): stack Astro + Tailwind + TypeScript, bilingüe ES/EN, categorías fijas + tags, dirección visual minimalista con motion mixto (After Effects→Lottie y GSAP en código), deploy en Vercel. Creados `CLAUDE.md`, `docs/decisiones.md`, `docs/tracking/todos.md` y `docs/tracking/done.md`.

@@ -19,3 +19,10 @@ Claude: Instaló ffmpeg, yt-dlp y un venv con opencv y numpy. Descargó los dos 
 Mauricio: Pidió "si o si" agregar las capturas al `.gitignore`, ya que el repo es público y son contenido de terceros.
 Claude: Agregó `docs/referencias/dotcsv/` al `.gitignore` junto a `videos/`, verificó con `git check-ignore` y anotó en `motion.md` que son solo locales. `[M1]` queda pendiente: faltan las notas de Mauricio (ritmo, rebote, curva, escenas favoritas, brillo en móvil).
 (Cierre: 2026-12-11 18:25)
+
+## SECCIÓN 3
+Mauricio: Invocó `/todos`, eligió la sección Motion y preguntó si `[M1]` ya estaba hecho.
+Claude: Revisó `done.md`, `records.md` y `docs/motion.md`: tu parte estaba hecha, pero faltaban las decisiones de movimiento marcadas `[Mauricio: ...]` (ritmo, rebote, easing, interfaz, modo claro).
+Mauricio: Dijo que el contenido le es desconocido, que confía en el criterio de Claude y que luego se ajusta; pidió definir un método de creación.
+Claude: Fijó en `docs/motion.md` los valores iniciales (entrada explicativa 1,0 s con `power4.out` sin rebote, entrada de interfaz 0,4 s, transición de página en fundido de 0,3 s) y un método de creación de 8 pasos (idea, guion con números, herramienta, boceto estático, timeline GSAP, revisión, chequeos, guion guardado). Registró la decisión en `docs/decisiones.md`, movió `[M1]` a `done.md` y lo sacó de `todos.md`. Todo queda provisional hasta ver una animación corriendo. Siguiente: `[F2]` (scaffolding), que desbloquea `[F5]` y `[M2]`.
+(Cierre: 2026-12-11 21:49)
