@@ -23,7 +23,7 @@
 - Posts y textos de interfaz en ES y EN; nombres de variables, funciones y archivos en inglés
 - Componentes en PascalCase (`.astro` / `.tsx`), archivos en kebab-case
 - Export nombrado en TypeScript (no default export)
-- Categorías fijas + tags libres; los libros llevan campos propios (autor, estado, nota)
+- Categorías fijas + tags libres; los libros llevan campos propios (autor, estado, nota). Categorías: `work`, `finance`, `ml-ai`, `algorithms`, `books` (`src/lib/categories.ts`); colecciones en `src/content.config.ts`
 - Diseño minimalista y original; toda animación respeta `prefers-reduced-motion`
 - Todo texto del blog (posts, "Sobre mí", textos de interfaz) tiene que sonar a Mauricio, como si lo hubiera escrito él. Antes de redactar, leer `_contexto_global/voz_y_estilo.md`. No inventarle opiniones, anécdotas ni cifras: dejar `[Mauricio: ...]` donde falten
 - Postura del blog: Mauricio se define como un eterno aprendiz, no como experto (`_contexto_global/perfil.md`). Los posts cuentan lo que va aprendiendo y por dónde entró a cada tema; no enseñan desde la autoridad

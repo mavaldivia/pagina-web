@@ -12,9 +12,6 @@
 
 ### Fundamentos
 
-- [ ] **[F4] Content collections**: `posts` (título, fecha, categoría, tags, idioma, borrador) y `libros` (autor, estado leyendo/leído, nota). Definir las 5-6 categorías fijas. (I:8 C:3 H:9 → 2.83) `[dep: F2]`
-  - Claude: esquemas con Zod y un ejemplo de cada colección.
-  - Mauricio: confirmar la lista de categorías.
 - [ ] **[F5] Layout base y tema**: tipografía, escala de espaciado, paleta minimalista y modo claro/oscuro. (I:7 C:3 H:8 → 2.49) `[dep: F2]`
   - Claude: layout, cabecera, pie y tokens de diseño.
   - Mauricio: dar el visto bueno a la tipografía y paleta.

@@ -26,6 +26,16 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: solo tags; mini-sitios por tema con diseño propio.
 **Por qué se descartó**: solo tags oculta la estructura del blog; los mini-sitios cuestan demasiado diseño para una primera versión (se pueden retomar para libros más adelante).
 
+## 2026-12-11 — Categorías fijas del blog y esquemas de contenido
+
+**Elegido**: 5 categorías fijas, con slug en inglés: `work` (experiencia profesional), `finance` (finanzas personales), `ml-ai` (machine learning e IA), `algorithms` (algoritmos) y `books` (libros). Viven en `src/lib/categories.ts` y alimentan el enum de `posts` en `src/content.config.ts`. Colecciones `posts` (título, fecha, categoría, tags, idioma, borrador) y `books` (título, autor, estado `reading`/`read`, nota opcional de 1 a 5). Los nombres de las categorías en ES/EN salen con el i18n de `[F3]`.
+**Razón**: ML e IA se pisan mucho, así que juntas cada categoría tiene más posts que mostrar; 5 queda dentro del rango fijado antes. La nota es opcional porque un libro que se está leyendo todavía no tiene.
+**Descartado**: 6 categorías con ML e IA separadas; 4 categorías con una sola `tech`.
+**Por qué se descartó**: separar ML de IA obliga a decidir en cuál cae cada post; `tech` queda demasiado ancha para servir de menú.
+**Pendiente**: el vínculo entre un post y su traducción se define en `[F3]`; la reseña enlazada a cada libro, en `[C3]`.
+
+---
+
 ## 2026-12-11 — Dirección visual: minimalista, original, con motion graphics
 
 **Elegido**: sitio minimalista y original con animaciones tipo After Effects (referencia de estilo: los motion graphics de Dot CSV en YouTube e Instagram) en portada/hero, dentro de los posts, y en transiciones y scroll.

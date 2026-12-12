@@ -11,7 +11,7 @@ Recién armado el esqueleto del sitio (Astro con Tailwind): una página con el t
 ## Qué va a tener
 
 - Posts en español y en inglés.
-- Categorías fijas (trabajo, finanzas, ML e IA, libros) y tags para cruzar temas.
+- Categorías fijas (trabajo, finanzas, ML e IA, algoritmos, libros) y tags para cruzar temas.
 - Diseño minimalista, con animaciones tipo motion graphics en la portada, dentro de los posts y al navegar.
 
 ## Stack

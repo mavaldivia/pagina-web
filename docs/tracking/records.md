@@ -40,3 +40,10 @@ Mauricio: Preguntó cómo ver la página, porque `localhost:4321` daba `ERR_CONN
 Claude: Explicó que el servidor estaba detenido (lo había parado tras probarlo) y cómo levantarlo con `npm run dev`, o con `! npm run dev` en la sesión, y detenerlo con `npx astro dev stop`. Aclaró que el esqueleto solo muestra el título "Blog" y que el diseño viene en `[F5]` y `[C1]`.
 Claude: Al guardar, movió `[F2]` de `todos.md` a `done.md`. Siguiente en Fundamentos: `[F4]` (content collections).
 (Cierre: 2026-12-11 22:00)
+
+## SECCIÓN 6
+Mauricio: invocó `/todos main` y eligió trabajar en [F4] Content collections.
+Claude: mostró los 3 próximos de Fundamentos (F4, F5, F3), verificó que F2 estaba cerrado y mostró las labores de F4. Preguntó la lista de categorías porque alimenta el enum de los esquemas.
+Mauricio: eligió la opción recomendada, 5 categorías fijas.
+Claude: dejó las categorías `work`, `finance`, `ml-ai`, `algorithms` y `books` en `src/lib/categories.ts`, y las colecciones `posts` y `books` con Zod en `src/content.config.ts`. Agregó un ejemplo de cada una con marcadores `[Mauricio: ...]`. Verificó `astro sync`, `build`, `lint` y `format:check`, y que una categoría inválida falla. Registró la decisión en `docs/decisiones.md`, movió F4 a `done.md` y sumó las categorías a `CLAUDE.md`. La nota de libros quedó opcional de 1 a 5 (escala por confirmar con Mauricio).
+(Cierre: 2026-12-11 22:13)
