@@ -1,1 +1,78 @@
 @import 'tailwindcss';
+@import '@fontsource-variable/inter';
+@import '@fontsource-variable/jetbrains-mono';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Colores semánticos: cambian con data-theme. Los de acento extra (amber,
+   orange, cyan, coral) son los de las figuras de docs/motion.md. */
+:root {
+  color-scheme: light;
+  --bg: #fafaf9;
+  --fg: #18181b;
+  --muted: #62626b;
+  --line: #e4e4e7;
+  --accent: #2563eb;
+  --accent-amber: #b45309;
+  --accent-orange: #c2410c;
+  --accent-cyan: #0e7490;
+  --accent-coral: #e11d48;
+}
+
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0a0b;
+  --fg: #ededee;
+  --muted: #9a9aa3;
+  --line: #26262a;
+  --accent: #5b9bff;
+  --accent-amber: #fbbf24;
+  --accent-orange: #fb923c;
+  --accent-cyan: #22d3ee;
+  --accent-coral: #fb7185;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-amber: var(--accent-amber);
+  --color-orange: var(--accent-orange);
+  --color-cyan: var(--accent-cyan);
+  --color-coral: var(--accent-coral);
+}
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --container-page: 64rem;
+  --container-reading: 42rem;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-fg);
+    font-family: var(--font-sans);
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+  }
+}
+
+/* Etiquetas de interfaz, fechas y categorías: mono en mayúsculas con tracking amplio. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}

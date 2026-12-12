@@ -1,17 +1,45 @@
 ---
-import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+// Muestra provisoria para revisar tipografía y paleta de [F5]; [C1] la reemplaza.
+const accents = [
+  { name: 'accent', bg: 'bg-accent' },
+  { name: 'amber', bg: 'bg-amber' },
+  { name: 'orange', bg: 'bg-orange' },
+  { name: 'cyan', bg: 'bg-cyan' },
+  { name: 'coral', bg: 'bg-coral' },
+];
 ---
 
-<html lang="es">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" href="/favicon.ico" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Blog</title>
-  </head>
-  <body class="p-8">
-    <h1 class="text-3xl font-semibold">Blog</h1>
-  </body>
-</html>
+<BaseLayout>
+  <p class="label text-accent">Muestra de diseño</p>
+  <h1 class="mt-3 text-4xl font-semibold tracking-tight sm:text-5xl">
+    Título de página
+  </h1>
+  <h2 class="mt-12 text-2xl font-semibold tracking-tight">Título de sección</h2>
+  <div class="mt-4 max-w-reading space-y-4">
+    <p>
+      Texto de ejemplo para ver el cuerpo en lectura larga: tamaño, interlineado
+      y ancho de columna. Aquí va una frase un poco más larga para comprobar
+      cómo se parte la línea en pantallas grandes y en el celular.
+    </p>
+    <p class="text-muted">
+      Texto secundario, para fechas, descripciones y notas al pie.{' '}
+      <a
+        href="/"
+        class="text-accent underline underline-offset-4 hover:no-underline"
+      >
+        Un enlace
+      </a>
+    </p>
+    <pre class="overflow-x-auto rounded-lg border border-line p-4 font-mono text-sm"><code>T_tot = 1000 + 24 * 7</code></pre>
+  </div>
+  <div class="mt-12 flex flex-wrap gap-6">
+    {accents.map((a) => (
+      <div class="flex items-center gap-3">
+        <span class={`size-6 rounded-full ${a.bg}`} />
+        <span class="label text-muted">{a.name}</span>
+      </div>
+    ))}
+  </div>
+</BaseLayout>

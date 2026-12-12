@@ -43,6 +43,13 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: diseño editorial estático; partir de un diseño externo en Lovable o Canva.
 **Por qué se descartó**: no cumple el deseo de movimiento; el diseño externo exige reescritura para encajar con Astro.
 
+## 2026-12-11 — Tipografía y paleta: sans + mono, neutros y un acento azul
+
+**Elegido**: Inter para títulos y texto, JetBrains Mono para etiquetas, fechas, categorías y código (en mayúsculas con tracking amplio), ambas autoalojadas con `@fontsource-variable`. Neutros para fondo, texto y líneas, y azul como acento del sitio; ámbar, naranja, cian y coral quedan como tokens para las figuras de `docs/motion.md`. Modo claro y oscuro con `data-theme` en `<html>`: parte según el sistema (oscuro si no hay preferencia) y el botón de la cabecera lo cambia y lo guarda. Tokens en `src/styles/global.css`.
+**Razón**: se lee bien en posts largos con números y código, y calza con las etiquetas mono de los videos de referencia; la identidad la pone el motion, no la fuente. Mauricio la eligió "por el momento", así que se puede ajustar viendo el sitio real.
+**Descartado**: serif (Newsreader) para títulos y cuerpo, con acento coral.
+**Por qué se descartó**: es más distinta, pero la serif sobre fondo oscuro pide cuidar peso e interlineado y queda más lejos de las etiquetas mono de las figuras.
+
 ## 2026-12-11 — Producción de animaciones: mixto
 
 **Elegido**: piezas de identidad (hero y similares) hechas por Mauricio en After Effects y exportadas a Lottie; animaciones explicativas de los posts escritas en código con GSAP + SVG/Canvas.

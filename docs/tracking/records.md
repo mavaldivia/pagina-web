@@ -47,3 +47,9 @@ Claude: mostró los 3 próximos de Fundamentos (F4, F5, F3), verificó que F2 es
 Mauricio: eligió la opción recomendada, 5 categorías fijas.
 Claude: dejó las categorías `work`, `finance`, `ml-ai`, `algorithms` y `books` en `src/lib/categories.ts`, y las colecciones `posts` y `books` con Zod en `src/content.config.ts`. Agregó un ejemplo de cada una con marcadores `[Mauricio: ...]`. Verificó `astro sync`, `build`, `lint` y `format:check`, y que una categoría inválida falla. Registró la decisión en `docs/decisiones.md`, movió F4 a `done.md` y sumó las categorías a `CLAUDE.md`. La nota de libros quedó opcional de 1 a 5 (escala por confirmar con Mauricio).
 (Cierre: 2026-12-11 22:13)
+
+## SECCIÓN 7
+Mauricio: pidió `/todos main` (sección Fundamentos) y eligió trabajar en F5, layout base y tema. Entre las dos opciones de diseño elegió la A (sans + mono) "por el momento" y después aprobó el resultado.
+Claude: verificó que F2 estaba cerrada y propuso dos opciones con tradeoff: A (Inter + JetBrains Mono, acento azul) y B (Newsreader + mono, acento coral), recomendando A. Implementó `BaseLayout`, cabecera, pie y botón de tema, con tokens en `src/styles/global.css` (neutros, acento azul, cuatro acentos extra para las figuras, modo claro/oscuro según el sistema). Fuentes autoalojadas con `@fontsource-variable`.
+Claude: reemplazó `index.astro` por una muestra de diseño provisoria y revisó los dos modos en el navegador; lint, build y formato pasan. Registró la decisión en `docs/decisiones.md` y movió F5 a `done.md`. Quedan provisorios los enlaces de categorías, el selector de idioma y el nombre del blog (`[F3]`, `[C2]`, `[D2]`).
+(Cierre: 2026-12-11 22:55)

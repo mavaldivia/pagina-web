@@ -12,9 +12,6 @@
 
 ### Fundamentos
 
-- [ ] **[F5] Layout base y tema**: tipografía, escala de espaciado, paleta minimalista y modo claro/oscuro. (I:7 C:3 H:8 → 2.49) `[dep: F2]`
-  - Claude: layout, cabecera, pie y tokens de diseño.
-  - Mauricio: dar el visto bueno a la tipografía y paleta.
 - [ ] **[F3] Esquema de i18n ES/EN**: rutas por idioma (`/es/`, `/en/`), selector de idioma, textos de interfaz traducidos y vínculo entre un post y su traducción. (I:8 C:4 H:9 → 2.12) `[dep: F2]`
   - Claude: proponer el esquema (decisión de arquitectura: 2 opciones con tradeoff) y, con acuerdo, implementarlo.
 
