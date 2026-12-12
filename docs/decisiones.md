@@ -65,7 +65,16 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Elegido**: un solo repo de GitHub, público, para todo el sitio (rama por defecto `main`).
 **Razón**: Mauricio lo definió así; el blog es público y el código no guarda secretos.
 **Descartado**: repo privado; esquema de dos repos (privado + público).
-**Por qué se descartó**: el sitio no tiene nada que separar. Como es público, no se commitean secretos ni información confidencial de Sodimac (ver `[T1]`).
+**Por qué se descartó**: el sitio no tiene nada que separar. Como es público, no se commitean secretos ni información confidencial de Sodimac (ver la decisión de política sobre Sodimac, más abajo).
+
+---
+
+## 2026-12-11 — Política de publicación sobre Sodimac
+
+**Elegido**: el blog explica metodologías del trabajo, nunca datos ni información real. Los ejemplos usan números y casos ficticios o públicos. Claude revisa cada borrador con este criterio y reemplaza lo que parezca dato real.
+**Razón**: Mauricio quiere contar lo que aprende en el trabajo sin exponer información de Sodimac, y el repo es público.
+**Descartado**: contar datos o información real del trabajo.
+**Por qué se descartó**: Mauricio fijó la regla así, metodologías sí y datos reales nunca. Es simple de aplicar y no obliga a juzgar caso a caso qué es sensible.
 
 ---
 

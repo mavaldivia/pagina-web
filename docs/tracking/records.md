@@ -26,3 +26,9 @@ Claude: Revisó `done.md`, `records.md` y `docs/motion.md`: tu parte estaba hech
 Mauricio: Dijo que el contenido le es desconocido, que confía en el criterio de Claude y que luego se ajusta; pidió definir un método de creación.
 Claude: Fijó en `docs/motion.md` los valores iniciales (entrada explicativa 1,0 s con `power4.out` sin rebote, entrada de interfaz 0,4 s, transición de página en fundido de 0,3 s) y un método de creación de 8 pasos (idea, guion con números, herramienta, boceto estático, timeline GSAP, revisión, chequeos, guion guardado). Registró la decisión en `docs/decisiones.md`, movió `[M1]` a `done.md` y lo sacó de `todos.md`. Todo queda provisional hasta ver una animación corriendo. Siguiente: `[F2]` (scaffolding), que desbloquea `[F5]` y `[M2]`.
 (Cierre: 2026-12-11 21:49)
+
+## SECCIÓN 4
+Mauricio: invocó `/todos` y eligió la sección Transversal. Después tomó `[T1]` y fijó el criterio: en el blog explicará metodologías, nunca con datos ni información real de Sodimac.
+Claude: mostró las secciones con pendientes y los próximos TO DOs de Transversal (solo quedaban 2). Escribió la política en `CLAUDE.md` (Convenciones), la agregó a `docs/decisiones.md`, movió `[T1]` de `todos.md` a `done.md` y corrigió la referencia a `[T1]` en la decisión del repo público.
+Claude: añadió por su cuenta que la regla aplica también a código, capturas y notas porque el repo es público; quedó avisado para que Mauricio lo saque si no lo quiere. En Transversal queda solo `[T2]` (calibrar la voz).
+(Cierre: 2026-12-11 21:53)

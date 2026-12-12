@@ -71,9 +71,6 @@
 
 ### Transversal
 
-- [ ] **[T1] Política de publicación sobre Sodimac**: definir qué se puede contar del trabajo sin exponer información confidencial (cifras, nombres internos, datos de clientes) y revisar con ese criterio antes de publicar. (I:7 C:1 H:6 → 6.48)
-  - Mauricio: decidir el criterio.
-  - Claude: dejarlo escrito en `CLAUDE.md` y usarlo al revisar borradores.
 - [ ] **[T2] Calibrar la voz del blog**: afinar `_contexto_global/voz_y_estilo.md` con textos tuyos y probarlo con un párrafo de prueba antes del primer post. (I:9 C:2 H:9 → 4.50)
   - Mauricio: pasar 3-5 textos escritos sin IA (apuntes, correos largos, mensajes, posts o notas de libros) y comentar los párrafos de prueba.
   - Claude: guardar los fragmentos representativos en `docs/voz_muestras.md`, escribir 2 variantes de un párrafo sobre un tema tuyo y registrar tu feedback en `voz_y_estilo.md`.
