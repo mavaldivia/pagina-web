@@ -48,9 +48,6 @@
 - [ ] **[D2] Nombre del blog y dominio**. (I:6 C:2 H:5 → 2.74)
   - Mauricio: decidir el nombre y comprar el dominio.
   - Claude: apuntar el dominio en Vercel `[dep: D1]`.
-- [ ] **[D3] Analítica liviana**: medición de visitas respetuosa con la privacidad (Vercel Analytics o Plausible). (I:3 C:2 H:2 → 1.22) `[dep: D1]`
-  - Mauricio: elegir la herramienta.
-  - Claude: integrar.
 
 ### Transversal
 

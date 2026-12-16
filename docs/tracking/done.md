@@ -18,6 +18,7 @@
 ### Deploy
 
 - [x] **[D1] Deploy en Vercel** (2026-12-12): proyecto `pagina-web` importado desde `mavaldivia/pagina-web` por Mauricio, con `main` como producción en `pagina-web-nine-ivory.vercel.app` (URL provisoria hasta `[D2]`). Framework Astro con los valores por defecto, salida estática sin adaptador, Node 26.x. Verificadas en producción las 4 páginas (`/es/`, `/en/` y los dos "Sobre mí") y el redirect de `/`. Previews por rama probados con una rama temporal (`test/preview-vercel`, ya borrada): un push con commit nuevo genera su deploy Preview aparte de producción. Decisión en `docs/decisiones.md`.
+- [x] **[D3] Analítica liviana** (2026-12-16): Vercel Analytics (`@vercel/analytics`, componente `<Analytics />` en `BaseLayout.astro`), sin cookies. Verificado en producción: el componente sale en `/es/`, `/_vercel/insights/script.js` responde 200 y Mauricio confirmó que las visitas aparecen en la pestaña Analytics del proyecto. Decisión en `docs/decisiones.md`.
 
 ### Motion
 

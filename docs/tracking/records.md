@@ -76,3 +76,10 @@ Claude: Verificó la dependencia F2 y que `npm run build` pasa (salida estática
 Mauricio: Autorizó subir una rama temporal para probar los previews por rama.
 Claude: Una rama sobre el mismo commit que producción no generó preview; agregó un commit vacío solo en `test/preview-vercel` y Vercel generó el deploy Preview. Borró la rama (remota y local) y dejó `main` intacto. Cerró D1: lo movió de `todos.md` a `done.md` (nueva sección Deploy) y registró la decisión en `docs/decisiones.md`. D2 queda desbloqueado.
 (Cierre: 2026-12-12 12:23)
+
+## SECCIÓN 11
+Mauricio: pidió `/todos`, eligió la sección Deploy y luego el ítem D3 (analítica liviana).
+Claude: confirmó que D1, su dependencia, estaba cerrado, y que Vercel Analytics ya estaba integrado en `BaseLayout.astro` desde el commit anterior. Verificó en producción que `/es/` incluye el componente `<vercel-analytics>` y que `/_vercel/insights/script.js` responde 200.
+Mauricio: probó el sitio y confirmó que las visitas aparecen en la pestaña Analytics de Vercel.
+Claude: cerró D3, lo pasó a `done.md` y lo sacó de `todos.md`. En Deploy queda solo D2 (nombre del blog y dominio).
+(Cierre: 2026-12-16 06:50)
