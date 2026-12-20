@@ -35,15 +35,15 @@
   - Claude: componente y primer ejemplo.
   - Mauricio: elegir el concepto a animar.
 
-### Deploy
-
-- [ ] **[D2] Dominio propio (pospuesto, sin fecha)**: hoy el blog vive en `ni-tan-programador.vercel.app`. El nombre ya está decidido ("Ni Tan Programador", ver `done.md`); falta decidir si se compra dominio. (I:4 C:2 H:3 → 1.73)
-  - Costo de referencia, a verificar al comprar: `.cl` unos US$11,5 al año con IVA según la [tabla de NIC Chile](https://nic.cl/dominios/fees-usd.html) (vigente desde nov 2023; un calculador de terceros lo pone en $9.940 + IVA); `.com` unos US$10,5 al año en Cloudflare Registrar, con la renovación al mismo precio, y más caro en otros registradores como Namecheap, donde la renovación sube.
-  - Mauricio: decidir si compra el dominio y cuál (`.cl` o `.com`).
-  - Claude: apuntar el dominio en Vercel `[dep: D1]`; si cambia la URL, revisar que `[C4]` (sitemap, RSS, `hreflang`) use la nueva.
-
 ### Transversal
 
 - [ ] **[T2] Calibrar la voz del blog**: afinar `_contexto_global/voz_y_estilo.md` con textos tuyos y probarlo con un párrafo de prueba antes del primer post. (I:9 C:2 H:9 → 4.50)
   - Mauricio: pasar 3-5 textos escritos sin IA (apuntes, correos largos, mensajes, posts o notas de libros) y comentar los párrafos de prueba.
   - Claude: guardar los fragmentos representativos en `docs/voz_muestras.md`, escribir 2 variantes de un párrafo sobre un tema tuyo y registrar tu feedback en `voz_y_estilo.md`.
+
+### Otros
+
+- [ ] **[D2] Dominio propio (pospuesto, sin fecha)**: hoy el blog vive en `ni-tan-programador.vercel.app`. El nombre ya está decidido ("Ni Tan Programador", ver `done.md`); falta decidir si se compra dominio. (I:4 C:2 H:3 → 1.73)
+  - Costo de referencia, a verificar al comprar: `.cl` unos US$11,5 al año con IVA según la [tabla de NIC Chile](https://nic.cl/dominios/fees-usd.html) (vigente desde nov 2023; un calculador de terceros lo pone en $9.940 + IVA); `.com` unos US$10,5 al año en Cloudflare Registrar, con la renovación al mismo precio, y más caro en otros registradores como Namecheap, donde la renovación sube.
+  - Mauricio: decidir si compra el dominio y cuál (`.cl` o `.com`).
+  - Claude: apuntar el dominio en Vercel `[dep: D1]`; si cambia la URL, revisar que `[C4]` (sitemap, RSS, `hreflang`) use la nueva.

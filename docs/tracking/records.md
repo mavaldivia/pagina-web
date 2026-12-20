@@ -117,3 +117,8 @@ Mauricio: corrió `/todos`, eligió la sección Deploy y pidió trabajar D4 (URL
 Claude: mostró las labores de D4 y revisó el repo: ninguna referencia a la URL anterior en código ni en `astro.config` (que no define `site`), solo en documentos. Abrió Settings > Domains en Chrome, agregó `ni-tan-programador.vercel.app` como dominio de Production y comprobó que `/es/` carga ahí.
 Claude: antes de quitar `pagina-web-nine-ivory.vercel.app` pidió confirmación, porque no estaba en el plan aprobado. Con el sí de Mauricio lo desconectó del proyecto. Cerró D4 en `done.md`, dejó en C4 la tarea de definir `site` con la URL nueva y agregó la entrada en `decisiones.md`.
 (Cierre: 2026-12-20 16:47)
+
+## SECCIÓN 17
+Mauricio: corrió `/todos main`, eligió la sección Deploy y pidió trabajar en D2 (dominio propio). Dijo que aún no lo comprará y pidió dejarlo en una sección "Otros". Después pidió que Deploy desaparezca de las secciones que se le muestran hasta que vuelva a haber algo ahí.
+Claude: Fundamentos (main) no tenía pendientes, así que fui al flujo normal y mostré D2 con sus labores y costos de referencia (`.cl` y `.com`); la dependencia D1 ya estaba cerrada. Moví D2 a `### Otros` al final de `todos.md` y sacé el header vacío de `### Deploy`, que se vuelve a crear cuando haya un pendiente de deploy.
+(Cierre: 2026-12-20 16:51)
