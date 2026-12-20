@@ -6,6 +6,8 @@ export const motion = {
   ui: { duration: 0.4, ease: 'power3.out', offset: 12 },
   shift: { duration: 0.8, ease: 'power2.inOut' },
   page: { duration: 0.3 },
+  // Pausa entre pasos de una figura que se anima sola (hero). En los posts el ritmo lo pone el scroll.
+  hold: 0.5,
 } as const;
 
 const mm = gsap.matchMedia();

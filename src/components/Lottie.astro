@@ -1,0 +1,97 @@
+---
+interface Props {
+  /** Ruta del JSON exportado con Bodymovin, ej. `/lottie/hero.json` (carpeta `public/lottie/`). */
+  src: string;
+  /** Descripción para lectores de pantalla. Vacío si la pieza es solo decorativa. */
+  label: string;
+  /** Proporción del cuadro (ancho / alto), para reservar el espacio antes de cargar. */
+  ratio?: string;
+  loop?: boolean;
+  class?: string;
+}
+
+const {
+  src,
+  label,
+  ratio = '1 / 1',
+  loop = false,
+  class: className,
+} = Astro.props;
+---
+
+<div
+  data-lottie
+  data-src={src}
+  data-loop={loop}
+  class:list={['w-full', className]}
+  style={`aspect-ratio: ${ratio}`}
+  role={label ? 'img' : undefined}
+  aria-label={label || undefined}
+  aria-hidden={label ? undefined : 'true'}
+></div>
+
+<script>
+  import type { AnimationItem } from 'lottie-web';
+
+  const players = new Map<HTMLElement, AnimationItem>();
+  let observer: IntersectionObserver | undefined;
+
+  const prefersReducedMotion = () =>
+    matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // lottie-web pesa unos 170 kB: solo se descarga cuando una pieza está por entrar en pantalla.
+  async function load(el: HTMLElement) {
+    const { default: lottie } =
+      await import('lottie-web/build/player/lottie_light');
+    const player = lottie.loadAnimation({
+      container: el,
+      renderer: 'svg',
+      path: el.dataset.src,
+      loop: el.dataset.loop === 'true',
+      autoplay: false,
+    });
+    players.set(el, player);
+
+    if (prefersReducedMotion()) {
+      // Sin movimiento: se muestra el cuadro final y no se reproduce nada.
+      player.addEventListener('DOMLoaded', () => {
+        player.goToAndStop(player.totalFrames - 1, true);
+      });
+      return;
+    }
+    if (el.dataset.visible === 'true') player.play();
+  }
+
+  function init() {
+    observer = new IntersectionObserver(
+      (entries) => {
+        for (const { target, isIntersecting } of entries) {
+          const el = target as HTMLElement;
+          el.dataset.visible = String(isIntersecting);
+          const player = players.get(el);
+          if (player) {
+            if (prefersReducedMotion()) continue;
+            if (isIntersecting) player.play();
+            else player.pause();
+          } else if (isIntersecting) {
+            void load(el);
+          }
+        }
+      },
+      { rootMargin: '200px' },
+    );
+    document.querySelectorAll<HTMLElement>('[data-lottie]').forEach((el) => {
+      observer?.observe(el);
+    });
+  }
+
+  // Con ClientRouter el body se reemplaza al navegar: hay que soltar lo de la página que sale.
+  function cleanup() {
+    observer?.disconnect();
+    players.forEach((player) => player.destroy());
+    players.clear();
+  }
+
+  document.addEventListener('astro:page-load', init);
+  document.addEventListener('astro:before-swap', cleanup);
+</script>

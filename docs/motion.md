@@ -57,6 +57,7 @@ Valores iniciales (2026-12-11), decididos por Claude con mi visto bueno provisio
 - Orden: de a uno, en el orden de la explicación. En un post el ritmo lo pone el lector con el scroll, no un tiempo fijo.
 - Desplazamiento de la figura o de la cámara: 0,8 s, `power2.inOut`, y después queda quieta.
 - Transición de página: 0,3 s, fundido.
+- Pausa entre pasos de una figura que se anima sola (hero): 0,5 s (`motion.hold`). En un post no se usa, porque el ritmo lo pone el scroll.
 - Qué se anima: lo que ayuda a entender (ver Principio). En la interfaz fuera de los posts, poco: la entrada al cargar, el hover y la transición de página. Nada en bucle, salvo quizás el pulso de brillo del hero (`[M4]`).
 
 Con `prefers-reduced-motion` activo, todo esto se reemplaza por cambios de estado sin movimiento (regla del proyecto, ver `CLAUDE.md`).
@@ -89,9 +90,13 @@ Del video 2 (estilo oscuro con glow) se midió poco: el pulso de brillo del robo
 
 Límites: las curvas salen de un solo tipo de animación (íconos planos sobre blanco). Valen como punto de partida y hay que confirmarlas viéndolas correr.
 
+## Piezas Lottie (After Effects)
+
+Las piezas de identidad se exportan con Bodymovin a `public/lottie/` y se montan con `<Lottie src="/lottie/x.json" label="..." ratio="ancho / alto" />` (`src/components/Lottie.astro`). Reglas de exportación: sin expresiones de After Effects, colores que se lean en claro y oscuro (el JSON los trae fijos) y `ratio` igual a la proporción de la composición, para que la página no salte al cargar. Con `prefers-reduced-motion` se muestra el cuadro final, así que ese cuadro tiene que ser un estado final que se entienda solo. La animación de prueba (`test-descent.json`, visible en `/es/lottie-test/` en `dev`) sirve de ejemplo de estructura.
+
 ## Fuera del sistema en código
 
-La referencia 4 es un render 3D y no sale con GSAP. La guardo como inspiración para una pieza hecha en After Effects, por ejemplo el hero (`[M4]`, `[M6]`).
+La referencia 4 es un render 3D y no sale con GSAP. La guardo como inspiración para una pieza hecha en After Effects o en otra herramienta que exporte Lottie, si más adelante quiero algo así. El hero actual sí salió en código (`[M4]`).
 
 ## Método de creación
 

@@ -1,0 +1,188 @@
+---
+import { curvePath, descentSteps, hero, point } from '../lib/hero-descent';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  class?: string;
+}
+
+const { lang, class: className } = Astro.props;
+const t = useTranslations(lang);
+
+const xs = descentSteps();
+const number = new Intl.NumberFormat(lang, { maximumFractionDigits: 4 });
+const final = point(xs[xs.length - 1]);
+
+// El marcado es el estado final: es lo que se ve con reduced-motion o sin JS.
+// El script parte desde el primer paso y lo reconstruye con GSAP.
+---
+
+<svg
+  data-hero
+  data-xs={JSON.stringify(xs)}
+  viewBox="0 0 400 300"
+  role="img"
+  aria-label={t('hero.label')}
+  class:list={['h-auto w-full', className]}
+>
+  <text x="8" y="14" data-caption class="fill-muted font-mono text-xs">
+    f(x) = x²
+  </text>
+  <text x="392" y="14" text-anchor="end" data-caption class="label fill-muted">
+    {t('hero.rate')}
+  </text>
+
+  <path
+    data-curve
+    d={curvePath()}
+    pathLength="1000"
+    stroke-width="2.5"
+    stroke-linecap="round"
+    class="stroke-muted fill-none"
+  ></path>
+
+  {xs.slice(0, -1).map((x) => (
+    <circle
+      data-marker
+      cx={point(x).cx}
+      cy={point(x).cy}
+      r="5"
+      stroke-width="2"
+      class="stroke-accent fill-none opacity-50"
+    />
+  ))}
+
+  <circle
+    data-dot
+    cx={final.cx}
+    cy={final.cy}
+    r="8"
+    class="fill-accent dark:[filter:drop-shadow(0_0_6px_var(--accent))]"
+  ></circle>
+
+  {xs.map((x, i) => (
+    <g data-readout class={i === xs.length - 1 ? '' : 'opacity-0'}>
+      <text
+        x={hero.originX}
+        y="100"
+        text-anchor="middle"
+        class="fill-fg font-mono text-xl"
+      >
+        x = {number.format(x)}
+      </text>
+      <text
+        x={hero.originX}
+        y="122"
+        text-anchor="middle"
+        class="fill-muted font-mono text-sm"
+      >
+        f(x) = {number.format(x * x)}
+      </text>
+    </g>
+  ))}
+</svg>
+
+<script>
+  import { gsap } from 'gsap';
+  import { point } from '../lib/hero-descent';
+  import { motion } from '../lib/motion';
+
+  const mm = gsap.matchMedia();
+
+  function playHero() {
+    mm.revert();
+    const root = document.querySelector<SVGSVGElement>('[data-hero]');
+    if (!root) return;
+
+    mm.add('(prefers-reduced-motion: no-preference)', () => {
+      const xs = JSON.parse(root.dataset.xs ?? '[]') as number[];
+      const last = point(xs[xs.length - 1]);
+      // Desplazamiento del punto respecto de su posición final (la del marcado).
+      const offset = (x: number) => ({
+        x: point(x).cx - last.cx,
+        y: point(x).cy - last.cy,
+      });
+
+      const curve = root.querySelector('[data-curve]');
+      const dot = root.querySelector('[data-dot]');
+      const markers = root.querySelectorAll('[data-marker]');
+      const readouts = root.querySelectorAll('[data-readout]');
+      const captions = root.querySelectorAll('[data-caption]');
+
+      // pathLength de 1000: GSAP redondea a enteros los valores en px, y con 1 la curva saltaría de oculta a visible.
+      gsap.set(curve, { strokeDasharray: '1000 1000', strokeDashoffset: 1000 });
+      gsap.set(dot, { opacity: 0, ...offset(xs[0]) });
+      gsap.set([markers, readouts, captions], { opacity: 0 });
+      gsap.set(root, { opacity: 1 });
+
+      const { figure, ui, shift, hold } = motion;
+      const tl = gsap.timeline({ delay: ui.duration, paused: true });
+
+      tl.to(captions, { opacity: 1, duration: ui.duration, ease: ui.ease }, 0)
+        .to(
+          curve,
+          { strokeDashoffset: 0, duration: figure.duration, ease: figure.ease },
+          0,
+        )
+        .to(
+          [dot, readouts[0]],
+          { opacity: 1, duration: ui.duration, ease: ui.ease },
+          '>-0.2',
+        );
+
+      for (let i = 0; i < xs.length - 1; i++) {
+        const from = offset(xs[i]);
+        const to = offset(xs[i + 1]);
+        tl.addLabel(`step${i}`, `+=${hold}`)
+          .to(
+            markers[i],
+            { opacity: 0.5, duration: ui.duration, ease: ui.ease },
+            `step${i}`,
+          )
+          .to(
+            readouts[i],
+            { opacity: 0, duration: ui.duration, ease: ui.ease },
+            `step${i}`,
+          )
+          .to(
+            dot,
+            {
+              x: to.x,
+              y: to.y,
+              duration: shift.duration,
+              ease: shift.ease,
+              // El punto sigue la curva: y sale de x, no de una recta entre los dos pasos.
+              modifiers: {
+                y: (value: number | string) => {
+                  const p = (Number(value) - from.y) / (to.y - from.y);
+                  const x = xs[i] + p * (xs[i + 1] - xs[i]);
+                  return point(x).cy - last.cy;
+                },
+              },
+            },
+            `step${i}`,
+          )
+          .to(
+            readouts[i + 1],
+            { opacity: 1, duration: ui.duration, ease: ui.ease },
+            `step${i}+=${shift.duration - ui.duration}`,
+          );
+      }
+
+      // En móvil el hero queda bajo el texto: la animación parte cuando se ve, no al cargar.
+      const io = new IntersectionObserver(
+        ([entry]) => {
+          if (!entry.isIntersecting) return;
+          tl.play();
+          io.disconnect();
+        },
+        { threshold: 0.5 },
+      );
+      io.observe(root);
+      return () => io.disconnect();
+    });
+  }
+
+  document.addEventListener('astro:page-load', playHero);
+</script>

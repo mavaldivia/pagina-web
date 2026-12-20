@@ -1,0 +1,33 @@
+---
+import Lottie from '../../components/Lottie.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { languages, type Lang } from '../../i18n/ui';
+
+// Página de prueba del componente Lottie: solo existe en desarrollo, no se publica.
+export function getStaticPaths() {
+  if (!import.meta.env.DEV) return [];
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+---
+
+<BaseLayout lang={lang} title="Lottie test">
+  <h1 class="text-2xl font-semibold">Lottie test</h1>
+  <div class="mt-6 max-w-reading">
+    <Lottie
+      src="/lottie/test-descent.json"
+      label="Un punto baja por la curva de x al cuadrado en cuatro pasos"
+      ratio="4 / 3"
+    />
+  </div>
+  <div style="height: 150vh"></div>
+  <div class="max-w-reading">
+    <Lottie
+      src="/lottie/test-descent.json"
+      label="Un punto baja por la curva de x al cuadrado, en bucle"
+      ratio="4 / 3"
+      loop
+    />
+  </div>
+</BaseLayout>

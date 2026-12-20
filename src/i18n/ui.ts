@@ -30,6 +30,9 @@ const es = {
   'about.p4':
     'Lo que cuento de mi trabajo son metodologías. Los ejemplos llevan números ficticios o públicos, nunca datos reales, y las opiniones son mías.',
   'about.links': 'Dónde encontrarme',
+  'hero.label':
+    'Un punto baja por la curva f(x) = x² en pasos cada vez más cortos, desde x = 4 hasta casi x = 0.',
+  'hero.rate': 'Tasa 0,25',
 } as const;
 
 export type UiKey = keyof typeof es;
@@ -62,6 +65,9 @@ const en: Record<UiKey, string> = {
   'about.p4':
     'What I share about my work is methodology. The examples use made-up or public numbers, never real data, and the opinions are mine.',
   'about.links': 'Where to find me',
+  'hero.label':
+    'A point moves down the curve f(x) = x² in smaller and smaller steps, from x = 4 to almost x = 0.',
+  'hero.rate': 'Rate 0.25',
 };
 
 const ui: Record<Lang, Record<UiKey, string>> = { es, en };

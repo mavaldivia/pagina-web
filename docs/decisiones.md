@@ -168,3 +168,24 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: CSS nativo (`@view-transition`) sin router.
 **Por qué se descartó**: no funciona en Firefox y `[M3]` probablemente habría obligado a migrar al router de todas formas.
 **Pendiente de ojo**: cómo se ve en la práctica la combinación de fundido de página y entrada del contenido (se superponen); Mauricio lo ajusta viéndolo.
+
+---
+
+## 2026-12-20 — Lottie: `lottie-web` liviano, SVG y carga diferida
+
+**Elegido**: `lottie-web` con el build `lottie_light` (render SVG, sin expresiones de After Effects), en `src/components/Lottie.astro`. El JSON de Bodymovin va en `public/lottie/`. La librería se importa dinámicamente cuando la pieza está a 200 px de entrar en pantalla, así que queda en un chunk aparte (169 kB) que las páginas sin Lottie no piden. Con `prefers-reduced-motion` muestra el cuadro final sin reproducir.
+**Razón**: es el reproductor de referencia de Bodymovin, así que lo que exporta After Effects se ve igual sin pasos intermedios; el SVG escala sin pixelarse y no pide WASM.
+**Descartado**: `@lottiefiles/dotlottie-web` (canvas + WASM, formato `.lottie`); el build completo de `lottie-web`.
+**Por qué se descartó**: dotlottie suma un formato y un WASM para una sola pieza hero; el build completo pesa más solo para correr expresiones, y las piezas de identidad se pueden exportar sin ellas. Si una pieza real las necesita, se cambia el import a `lottie_svg`.
+**Límite conocido**: los colores del JSON son fijos, no siguen el tema claro/oscuro. Hay que elegir colores que se lean en los dos o exportar dos versiones.
+
+---
+
+## 2026-12-20 — Hero en código (descenso de gradiente) en vez de After Effects
+
+**Elegido**: el hero de la portada lo arma Claude en código con GSAP + SVG (`src/components/HeroDescent.astro`): el descenso de gradiente de f(x) = x² con tasa 0,25, de x = 4 a x = 0,25. Mauricio eligió la idea entre tres (descenso de gradiente, los cinco temas como red, línea de código con cursor). Esto reemplaza, solo para el hero, la decisión "Producción de animaciones: mixto" del 2026-12-11. El componente Lottie (`[M6]`) queda disponible para piezas de After Effects que haga más adelante.
+**Razón**: Mauricio no maneja After Effects y Claude no puede operarlo. En código el hero sigue el tema claro y oscuro (los colores de un JSON de Lottie son fijos), traduce las etiquetas a ES y EN, usa los tokens de `src/lib/motion.ts` y se ajusta viéndolo corriendo.
+**Descartado**: hero como Lottie escrito a mano; aprender After Effects para esta pieza; las otras dos ideas.
+**Por qué se descartó**: un Lottie a mano no suma nada sobre el código y pierde tema e idioma; aprender After Effects pide licencia y tiempo para una sola pieza. Las otras ideas cuentan menos (cursor) o piden más piezas por diseñar (red de temas); la de la red se puede retomar para las categorías.
+**Detalle técnico**: GSAP redondea a enteros los valores en px del CSS, así que la curva usa `pathLength` 1000 para que el dibujado sea suave. La animación parte cuando el hero entra en pantalla, porque en móvil queda bajo el texto.
+

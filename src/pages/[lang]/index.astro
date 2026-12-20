@@ -1,4 +1,5 @@
 ---
+import HeroDescent from '../../components/HeroDescent.astro';
 import LatestPosts from '../../components/LatestPosts.astro';
 import ProfileLinks from '../../components/ProfileLinks.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -13,20 +14,25 @@ const t = useTranslations(lang);
 ---
 
 <BaseLayout lang={lang} title={t('home.title')}>
-  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
-    {t('home.title')}
-  </h1>
-  <div class="mt-6 max-w-reading space-y-4">
-    <p>{t('home.intro1')}</p>
-    <p>{t('home.intro2')}</p>
-    <p>
-      <a
-        href={`/${lang}/about/`}
-        class="text-accent underline underline-offset-4 hover:no-underline"
-      >
-        {t('home.about')}
-      </a>
-    </p>
+  <div class="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_22rem]">
+    <div>
+      <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+        {t('home.title')}
+      </h1>
+      <div class="mt-6 max-w-reading space-y-4">
+        <p>{t('home.intro1')}</p>
+        <p>{t('home.intro2')}</p>
+        <p>
+          <a
+            href={`/${lang}/about/`}
+            class="text-accent underline underline-offset-4 hover:no-underline"
+          >
+            {t('home.about')}
+          </a>
+        </p>
+      </div>
+    </div>
+    <HeroDescent lang={lang} class="mx-auto max-w-sm lg:max-w-none" />
   </div>
   <div class="mt-12 max-w-reading">
     <LatestPosts lang={lang} />

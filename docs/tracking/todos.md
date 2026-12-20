@@ -27,19 +27,16 @@
 
 ### Motion
 
-> Estilo de referencia: motion graphics de Dot CSV (YouTube / Instagram). Debe ser original y minimalista. Mixto: piezas de identidad en After Effects→Lottie (Mauricio) y animaciones explicativas y de interfaz en código con GSAP.
+> Estilo de referencia: motion graphics de Dot CSV (YouTube / Instagram). Debe ser original y minimalista. Todo en código con GSAP + SVG, incluido el hero (ver `docs/decisiones.md`, 2026-12-20); el componente Lottie queda listo por si más adelante hay piezas de After Effects.
 
-- [ ] **[M6] Integración Lottie**: componente que carga el JSON exportado de After Effects (Bodymovin) con carga diferida. (I:6 C:3 H:4 → 1.63) `[dep: M2]`
-  - Claude: componente y ejemplo con una animación de prueba.
-  - Mauricio: producir en After Effects la primera pieza (hero) y exportarla.
+- [ ] **[M4] Revisar el hero a ojo**: la primera versión ya está en la portada (ver `done.md`); falta que lo veas corriendo y digas qué se entiende mal o va muy rápido. (I:8 C:2 H:5 → 3.16)
+  - Mauricio: abrir la portada (`npm run dev`), verla en claro, oscuro y móvil, y comentar ritmo, tamaño y posición.
+  - Claude: ajustar sobre el mismo guion (`docs/guiones/hero-descenso.md`) y anotar los cambios de valores en `docs/motion.md`.
 - [ ] **[M3] Transiciones entre páginas y animaciones de scroll**: sutiles, coherentes con el sistema de motion. (I:6 C:4 H:4 → 1.22) `[dep: M2, C2]`
   - Claude: implementar.
 - [ ] **[M5] Animaciones explicativas en posts**: componente reutilizable para incrustar una animación en un post MDX, más una primera animación (ej. algoritmo o concepto de ML). (I:8 C:6 H:6 → 1.15) `[dep: M2, C5]`
   - Claude: componente y primer ejemplo.
   - Mauricio: elegir el concepto a animar.
-- [ ] **[M4] Hero animado de portada**: pieza de identidad del sitio. (I:8 C:6 H:5 → 1.05) `[dep: M1, M6, C1]`
-  - Claude: integrar y ajustar el hero.
-  - Mauricio: la animación fuente en After Effects (ver `[M6]`).
 
 ### Deploy
 

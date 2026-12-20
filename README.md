@@ -6,7 +6,7 @@ No soy experto en nada; soy adicto a aprender. Por eso los posts cuentan lo que 
 
 ## Estado
 
-Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la tipografía, la paleta, el modo claro y oscuro y las rutas en español e inglés (`/es/` y `/en/`) con selector de idioma. Ya están la portada y "Sobre mí" (`/es/about/` y `/en/about/`), y todavía no hay posts. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
+Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la tipografía, la paleta, el modo claro y oscuro y las rutas en español e inglés (`/es/` y `/en/`) con selector de idioma. Ya están la portada, con un hero animado (el descenso de gradiente de una parábola), y "Sobre mí" (`/es/about/` y `/en/about/`), y todavía no hay posts. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
 
 ## Qué va a tener
 
@@ -18,7 +18,7 @@ Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la 
 
 - Astro, TypeScript y Tailwind CSS.
 - Posts en Markdown/MDX dentro del repo.
-- GSAP para animaciones en código y Lottie para piezas hechas en After Effects.
+- GSAP y SVG para las animaciones en código, incluido el hero de la portada. Hay un componente Lottie (`lottie-web`) listo por si más adelante hay piezas hechas en After Effects.
 - Deploy en Vercel.
 
 ## Documentación

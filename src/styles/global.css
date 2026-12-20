@@ -89,7 +89,8 @@
 
 /* La entrada de la interfaz parte oculta para que no haya parpadeo antes de que corra GSAP. */
 @media (prefers-reduced-motion: no-preference) {
-  html.js [data-reveal] {
+  html.js [data-reveal],
+  html.js [data-hero] {
     opacity: 0;
   }
 }
