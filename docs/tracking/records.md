@@ -111,3 +111,9 @@ Claude: mostré los próximos 3 de Motion (M4, M3, M5) y las labores de M4 (sin 
 Mauricio: revisó el hero y dijo que está bien, que le gusta por ahora.
 Claude: detuve el servidor con `npx astro dev stop`, saqué M4 de `todos.md` y anoté la revisión en su entrada de `done.md` (sin ajustes, los valores de `docs/motion.md` no cambian). En Motion quedan M3 (dep C2) y M5 (dep C5), ambos bloqueados.
 (Cierre: 2026-12-20 16:37)
+
+## SECCIÓN 16
+Mauricio: corrió `/todos`, eligió la sección Deploy y pidió trabajar D4 (URL limpia en Vercel). Después pidió abrir Vercel y que Claude hiciera todo el cambio, y más tarde autorizó quitar el dominio anterior.
+Claude: mostró las labores de D4 y revisó el repo: ninguna referencia a la URL anterior en código ni en `astro.config` (que no define `site`), solo en documentos. Abrió Settings > Domains en Chrome, agregó `ni-tan-programador.vercel.app` como dominio de Production y comprobó que `/es/` carga ahí.
+Claude: antes de quitar `pagina-web-nine-ivory.vercel.app` pidió confirmación, porque no estaba en el plan aprobado. Con el sí de Mauricio lo desconectó del proyecto. Cerró D4 en `done.md`, dejó en C4 la tarea de definir `site` con la URL nueva y agregó la entrada en `decisiones.md`.
+(Cierre: 2026-12-20 16:47)

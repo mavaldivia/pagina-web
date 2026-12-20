@@ -189,3 +189,11 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Por qué se descartó**: un Lottie a mano no suma nada sobre el código y pierde tema e idioma; aprender After Effects pide licencia y tiempo para una sola pieza. Las otras ideas cuentan menos (cursor) o piden más piezas por diseñar (red de temas); la de la red se puede retomar para las categorías.
 **Detalle técnico**: GSAP redondea a enteros los valores en px del CSS, así que la curva usa `pathLength` 1000 para que el dibujado sea suave. La animación parte cuando el hero entra en pantalla, porque en móvil queda bajo el texto.
 
+---
+
+## 2026-12-20 — URL del blog: `ni-tan-programador.vercel.app`
+
+**Elegido**: agregar `ni-tan-programador.vercel.app` como dominio de Production en Vercel, sin costo. Es la URL canónica del blog desde hoy.
+**Razón**: la URL con sufijo aleatorio no decía nada del blog y se iba a repetir en sitemap, RSS y `hreflang`. Mejor fijarla antes de `[C4]`.
+**Descartado**: dejar `pagina-web-nine-ivory.vercel.app` conectado, o con redirect hacia la nueva.
+**Por qué se descartó**: el blog no tiene posts publicados todavía y Mauricio no pidió dejar redirect. Mauricio aprobó quitarla y quedó desconectada del proyecto. Si más adelante se compra dominio propio (`[D2]`), ahí sí conviene dejar redirect desde `ni-tan-programador.vercel.app`.
