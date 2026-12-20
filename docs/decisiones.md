@@ -197,3 +197,13 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: la URL con sufijo aleatorio no decía nada del blog y se iba a repetir en sitemap, RSS y `hreflang`. Mejor fijarla antes de `[C4]`.
 **Descartado**: dejar `pagina-web-nine-ivory.vercel.app` conectado, o con redirect hacia la nueva.
 **Por qué se descartó**: el blog no tiene posts publicados todavía y Mauricio no pidió dejar redirect. Mauricio aprobó quitarla y quedó desconectada del proyecto. Si más adelante se compra dominio propio (`[D2]`), ahí sí conviene dejar redirect desde `ni-tan-programador.vercel.app`.
+
+---
+
+## 2026-12-20 — Páginas de posts: rutas en inglés, slug de tags y estilos propios del texto
+
+**Elegido**: rutas `/{lang}/posts/`, `/{lang}/posts/{slug}/`, `/{lang}/category/{categoría}/` y `/{lang}/tag/{tag}/`, con los nombres en inglés como `/about/`. Los tags son texto libre, así que la URL usa un slug sin tildes ni espacios (`Machine Learning` → `machine-learning`) y la página muestra el nombre tal como se escribió la primera vez. Las 5 categorías tienen página aunque no tengan posts (estado vacío), porque la cabecera ya las enlaza. Los borradores (`draft: true`) no se publican en ninguna página. El texto del post se estiliza con una clase `.prose` en `global.css`, con solo lo que usan los posts.
+**Razón**: lo mínimo que funciona; los helpers (`getPublishedPosts`, `getTagsByLang`, `tagSlug`) quedan en `src/i18n/posts.ts` para que `[C4]` (RSS y sitemap) los reutilice.
+**Descartado**: `@tailwindcss/typography`; rutas traducidas (`/es/categoria/`).
+**Por qué se descartó**: el plugin suma una dependencia para unas 100 líneas de CSS y su look no sigue los tokens del tema; las rutas traducidas complican el selector de idioma sin beneficio claro para un blog nuevo.
+**Pendiente conocido**: los bloques de código usan el tema por defecto de Shiki (oscuro en los dos modos); si molesta en modo claro, se configura Shiki con un tema doble. `[M5]` traerá MDX (`@astrojs/mdx` aún no está instalado).

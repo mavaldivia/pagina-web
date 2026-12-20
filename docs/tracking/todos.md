@@ -20,8 +20,6 @@
   - `[dep: T2]` el texto de los posts sale con la voz ya calibrada.
 - [ ] **[C4] RSS por idioma, sitemap y SEO**: feed por idioma, `sitemap.xml`, metadatos Open Graph y `hreflang`. (I:6 C:2 H:4 → 2.45) `[dep: F3, C2]`
   - Claude: implementar, con `site` en `astro.config` apuntando a `https://ni-tan-programador.vercel.app` (hoy no está definido).
-- [ ] **[C2] Listado de posts, post individual, páginas de categoría y de tag**. (I:8 C:4 H:6 → 1.73) `[dep: F3, F4, F5]`
-  - Claude: implementar.
 - [ ] **[C3] Página de libros**: estantería con leyendo/leído, autor y nota, enlazada a la reseña. (I:5 C:3 H:3 → 1.29) `[dep: C2]`
   - Claude: implementar.
 

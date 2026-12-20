@@ -1,7 +1,7 @@
 ---
-import { getCollection } from 'astro:content';
-import { postLang, postPath, postSlug } from '../i18n/posts';
+import { getPublishedPosts } from '../i18n/posts';
 import { useTranslations, type Lang } from '../i18n/ui';
+import PostList from './PostList.astro';
 
 interface Props {
   lang: Lang;
@@ -10,15 +10,7 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 
-const posts = (await getCollection('posts', (p) => !p.data.draft))
-  .filter((p) => postLang(p) === lang)
-  .sort((a, b) => b.data.date.getTime() - a.data.date.getTime())
-  .slice(0, 3);
-
-const formatDate = new Intl.DateTimeFormat(lang, {
-  dateStyle: 'medium',
-  timeZone: 'UTC',
-});
+const posts = (await getPublishedPosts(lang)).slice(0, 3);
 ---
 
 <section aria-labelledby="latest-posts">
@@ -28,24 +20,16 @@ const formatDate = new Intl.DateTimeFormat(lang, {
   {posts.length === 0 ? (
     <p class="mt-4 text-muted">{t('home.empty')}</p>
   ) : (
-    <ul class="mt-4 divide-y divide-line border-y border-line">
-      {posts.map((post) => (
-        <li class="py-4">
-          <p class="label text-muted">
-            <time datetime={post.data.date.toISOString()}>
-              {formatDate.format(post.data.date)}
-            </time>
-            <span aria-hidden="true"> · </span>
-            {t(`category.${post.data.category}`)}
-          </p>
-          <a
-            href={postPath(lang, postSlug(post))}
-            class="mt-1 block font-medium transition-colors hover:text-accent"
-          >
-            {post.data.title}
-          </a>
-        </li>
-      ))}
-    </ul>
+    <div class="mt-4">
+      <PostList lang={lang} posts={posts} />
+      <p class="mt-4">
+        <a
+          href={`/${lang}/posts/`}
+          class="text-accent underline underline-offset-4 hover:no-underline"
+        >
+          {t('home.all')}
+        </a>
+      </p>
+    </div>
   )}
 </section>

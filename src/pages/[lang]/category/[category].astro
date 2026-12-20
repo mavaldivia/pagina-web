@@ -1,0 +1,33 @@
+---
+import PostList from '../../../components/PostList.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../../../i18n/posts';
+import { languages, useTranslations, type Lang } from '../../../i18n/ui';
+import { categories, type Category } from '../../../lib/categories';
+
+export function getStaticPaths() {
+  return languages.flatMap((lang) =>
+    categories.map((category) => ({ params: { lang, category } })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const category = Astro.params.category as Category;
+const t = useTranslations(lang);
+const posts = (await getPublishedPosts(lang)).filter(
+  (p) => p.data.category === category,
+);
+---
+
+<BaseLayout lang={lang} title={t(`category.${category}`)}>
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+    {t(`category.${category}`)}
+  </h1>
+  <div class="mt-8 max-w-reading">
+    {posts.length === 0 ? (
+      <p class="text-muted">{t('category.empty')}</p>
+    ) : (
+      <PostList lang={lang} posts={posts} />
+    )}
+  </div>
+</BaseLayout>

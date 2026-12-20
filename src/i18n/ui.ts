@@ -12,6 +12,7 @@ const es = {
   'category.algorithms': 'Algoritmos',
   'category.books': 'Libros',
   'nav.about': 'Sobre mí',
+  'nav.posts': 'Posts',
   'home.title': 'Hola, soy Mauricio',
   'home.intro1':
     'Soy ingeniero civil industrial y trabajo con datos, automatización e IA. No me considero experto en nada: me gusta estar aprendiendo cosas nuevas todo el tiempo, y este blog es donde dejo por escrito lo que voy entendiendo.',
@@ -20,6 +21,11 @@ const es = {
   'home.about': 'Más sobre mí',
   'home.latest': 'Últimos posts',
   'home.empty': 'Todavía no hay posts publicados.',
+  'home.all': 'Ver todos los posts',
+  'posts.title': 'Todos los posts',
+  'category.empty': 'Todavía no hay posts en esta categoría.',
+  'tag.label': 'Etiqueta',
+  'post.tags': 'Etiquetas',
   'about.title': 'Sobre mí',
   'about.p1':
     'Soy Mauricio y vivo en Santiago de Chile. Estudié Ingeniería Civil Industrial en la UC (2013 a 2019) y en 2022 hice el curso Machine Learning with Python del MIT.',
@@ -47,6 +53,7 @@ const en: Record<UiKey, string> = {
   'category.algorithms': 'Algorithms',
   'category.books': 'Books',
   'nav.about': 'About',
+  'nav.posts': 'Posts',
   'home.title': "Hi, I'm Mauricio",
   'home.intro1':
     "I'm an industrial engineer and I work with data, automation and AI. I don't consider myself an expert in anything: I like learning new things all the time, and this blog is where I write down what I'm starting to understand.",
@@ -55,6 +62,11 @@ const en: Record<UiKey, string> = {
   'home.about': 'More about me',
   'home.latest': 'Latest posts',
   'home.empty': 'No posts published yet.',
+  'home.all': 'See all posts',
+  'posts.title': 'All posts',
+  'category.empty': 'No posts in this category yet.',
+  'tag.label': 'Tag',
+  'post.tags': 'Tags',
   'about.title': 'About me',
   'about.p1':
     'I’m Mauricio and I live in Santiago, Chile. I studied Industrial Engineering at UC Chile (2013 to 2019) and in 2022 I took the Machine Learning with Python course from MIT.',

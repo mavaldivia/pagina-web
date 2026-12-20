@@ -1,0 +1,65 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import {
+  categoryPath,
+  formatPostDate,
+  getPostTranslations,
+  getPublishedPosts,
+  postSlug,
+  tagPath,
+} from '../../../i18n/posts';
+import { languages, useTranslations, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const byLang = await Promise.all(languages.map(getPublishedPosts));
+  return byLang.flat().map((post) => ({
+    params: { lang: post.id.split('/')[0], slug: postSlug(post) },
+    props: { post },
+  }));
+}
+
+const lang = Astro.params.lang as Lang;
+const { post } = Astro.props;
+const t = useTranslations(lang);
+const { Content } = await render(post);
+const translations = await getPostTranslations(post);
+---
+
+<BaseLayout lang={lang} title={post.data.title} translations={translations}>
+  <article class="max-w-reading">
+    <p class="label text-muted">
+      <time datetime={post.data.date.toISOString()}>
+        {formatPostDate(lang, post.data.date)}
+      </time>
+      <span aria-hidden="true"> · </span>
+      <a
+        href={categoryPath(lang, post.data.category)}
+        class="transition-colors hover:text-fg"
+      >
+        {t(`category.${post.data.category}`)}
+      </a>
+    </p>
+    <h1 class="mt-2 text-4xl font-semibold tracking-tight sm:text-5xl">
+      {post.data.title}
+    </h1>
+    <div class="prose mt-8">
+      <Content />
+    </div>
+    {post.data.tags.length > 0 && (
+      <nav
+        aria-label={t('post.tags')}
+        class="mt-10 flex flex-wrap gap-x-4 gap-y-2"
+      >
+        {post.data.tags.map((tag) => (
+          <a
+            href={tagPath(lang, tag)}
+            class="label text-muted transition-colors hover:text-fg"
+          >
+            {tag}
+          </a>
+        ))}
+      </nav>
+    )}
+  </article>
+</BaseLayout>

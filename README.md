@@ -6,7 +6,7 @@ No soy experto en nada; soy adicto a aprender. Por eso los posts cuentan lo que 
 
 ## Estado
 
-Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la tipografía, la paleta, el modo claro y oscuro y las rutas en español e inglés (`/es/` y `/en/`) con selector de idioma. Ya están la portada, con un hero animado (el descenso de gradiente de una parábola), y "Sobre mí" (`/es/about/` y `/en/about/`), y todavía no hay posts. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
+Está armado el esqueleto del sitio (Astro con Tailwind) con el layout base, la tipografía, la paleta, el modo claro y oscuro y las rutas en español e inglés (`/es/` y `/en/`) con selector de idioma. Ya están la portada, con un hero animado (el descenso de gradiente de una parábola), y "Sobre mí" (`/es/about/` y `/en/about/`). También están las páginas de listado de posts, post individual, categorías y tags (`/es/posts/`, `/es/category/ml-ai/`, `/es/tag/...`), pero todavía no hay posts publicados. Para verlo: `npm install` y `npm run dev`. El plan está en [`docs/tracking/todos.md`](docs/tracking/todos.md) y lo ya hecho en [`docs/tracking/done.md`](docs/tracking/done.md).
 
 ## Qué va a tener
 

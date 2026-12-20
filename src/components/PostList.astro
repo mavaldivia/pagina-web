@@ -1,0 +1,33 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPostDate, postPath, postSlug } from '../i18n/posts';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  posts: CollectionEntry<'posts'>[];
+}
+
+const { lang, posts } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<ul class="divide-y divide-line border-y border-line">
+  {posts.map((post) => (
+    <li class="py-4">
+      <p class="label text-muted">
+        <time datetime={post.data.date.toISOString()}>
+          {formatPostDate(lang, post.data.date)}
+        </time>
+        <span aria-hidden="true"> · </span>
+        {t(`category.${post.data.category}`)}
+      </p>
+      <a
+        href={postPath(lang, postSlug(post))}
+        class="mt-1 block font-medium transition-colors hover:text-accent"
+      >
+        {post.data.title}
+      </a>
+    </li>
+  ))}
+</ul>

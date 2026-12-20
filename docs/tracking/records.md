@@ -122,3 +122,9 @@ Claude: antes de quitar `pagina-web-nine-ivory.vercel.app` pidió confirmación,
 Mauricio: corrió `/todos main`, eligió la sección Deploy y pidió trabajar en D2 (dominio propio). Dijo que aún no lo comprará y pidió dejarlo en una sección "Otros". Después pidió que Deploy desaparezca de las secciones que se le muestran hasta que vuelva a haber algo ahí.
 Claude: Fundamentos (main) no tenía pendientes, así que fui al flujo normal y mostré D2 con sus labores y costos de referencia (`.cl` y `.com`); la dependencia D1 ya estaba cerrada. Moví D2 a `### Otros` al final de `todos.md` y sacé el header vacío de `### Deploy`, que se vuelve a crear cuando haya un pendiente de deploy.
 (Cierre: 2026-12-20 16:51)
+
+## SECCIÓN 18
+Mauricio: Pidió `/todos` y eligió la sección Motion (`[M3]` y `[M5]`, ambos con dependencias abiertas). Después invocó `/no_estoy` para que Claude cerrara el siguiente ítem que no lo necesitara.
+Claude: Descartó `[C5]` (labor de Mauricio y `[dep: T2]` abierta) y `[C4]` (depende de `[C2]`), y tomó `[C2]`. Implementó las rutas `/{lang}/posts/`, `/posts/{slug}/`, `/category/{cat}/` y `/tag/{tag}/`, con `PostList.astro` compartido con la portada, enlaces de categoría reales en la cabecera, helpers en `src/i18n/posts.ts` (slug de tags sin tildes, posts publicados, tags por idioma) y `.prose` en `global.css` sin sumar dependencias.
+Claude: Verificó con 3 posts temporales (ya borrados): `build`, `lint` y `format:check` pasan, selector de idioma con y sin traducción, estado vacío de categorías y post a ojo en `preview` sin errores de consola. No probó modo oscuro ni móvil. Cerró `[C2]` en `done.md`, anotó la decisión en `decisiones.md` y dejó anotado que Shiki usa su tema oscuro por defecto en ambos modos. Desbloqueó `[C4]`, `[C3]` y la dependencia de `[M3]`.
+(Cierre: 2026-12-20 16:59)

@@ -1,4 +1,5 @@
 ---
+import { categoryPath } from '../i18n/posts';
 import { categories } from '../lib/categories';
 import {
   languages,
@@ -16,9 +17,12 @@ interface Props {
 const { lang, translations } = Astro.props;
 const t = useTranslations(lang);
 
-// Provisorio: [C2] crea las páginas de categoría.
 const nav = [
-  ...categories.map((c) => ({ href: '#', label: t(`category.${c}`) })),
+  { href: `/${lang}/posts/`, label: t('nav.posts') },
+  ...categories.map((c) => ({
+    href: categoryPath(lang, c),
+    label: t(`category.${c}`),
+  })),
   { href: `/${lang}/about/`, label: t('nav.about') },
 ];
 

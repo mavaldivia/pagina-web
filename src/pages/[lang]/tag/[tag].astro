@@ -1,0 +1,43 @@
+---
+import PostList from '../../../components/PostList.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { getTagsByLang, tagPath } from '../../../i18n/posts';
+import { languages, useTranslations, type Lang } from '../../../i18n/ui';
+
+export async function getStaticPaths() {
+  const byLang = await Promise.all(
+    languages.map(async (lang) => [lang, await getTagsByLang(lang)] as const),
+  );
+  return byLang.flatMap(([lang, tags]) =>
+    [...tags].map(([tag, { name, posts }]) => ({
+      params: { lang, tag },
+      props: {
+        name,
+        posts,
+        // Un tag puede existir solo en un idioma: el selector lleva solo a donde hay página.
+        translations: Object.fromEntries(
+          byLang
+            .filter(([, other]) => other.has(tag))
+            .map(([l]) => [l, tagPath(l, name)]),
+        ),
+      },
+    })),
+  );
+}
+
+const lang = Astro.params.lang as Lang;
+const { name, posts, translations } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${t('tag.label')}: ${name}`}
+  translations={translations}
+>
+  <p class="label text-muted">{t('tag.label')}</p>
+  <h1 class="mt-1 text-4xl font-semibold tracking-tight sm:text-5xl">{name}</h1>
+  <div class="mt-8 max-w-reading">
+    <PostList lang={lang} posts={posts} />
+  </div>
+</BaseLayout>
