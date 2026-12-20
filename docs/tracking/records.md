@@ -104,3 +104,10 @@ Claude: ofreció dos caminos para el hero (en código o aprender After Effects) 
 Claude: corrigió dos cosas al probar: GSAP redondea los px a enteros (curva se dibujaba de golpe, se pasó a `pathLength` 1000) y en móvil el hero queda bajo el texto (la animación ahora parte al entrar en pantalla). Probó móvil con un iframe de 390 px porque la ventana no baja de 1200 px.
 Claude: dejó al día los docs: guion en `docs/guiones/hero-descenso.md`, decisiones (Lottie liviano y hero en código), `motion.md`, M6 a `done.md` y M4 reformulado como revisión a ojo de Mauricio. Pendiente de Mauricio: ver el hero en `npm run dev` y comentar ritmo, tamaño y posición.
 (Cierre: 2026-12-20 13:15)
+
+## SECCIÓN 15
+Mauricio: invocó `/todos`, eligió la sección Motion y pidió trabajar en M4 (revisar el hero a ojo). Preguntó cómo abrir el blog de nuevo y después pidió que yo levantara el servidor.
+Claude: mostré los próximos 3 de Motion (M4, M3, M5) y las labores de M4 (sin dependencias). Levanté `npm run dev` en `localhost:4321` (pid 30088).
+Mauricio: revisó el hero y dijo que está bien, que le gusta por ahora.
+Claude: detuve el servidor con `npx astro dev stop`, saqué M4 de `todos.md` y anoté la revisión en su entrada de `done.md` (sin ajustes, los valores de `docs/motion.md` no cambian). En Motion quedan M3 (dep C2) y M5 (dep C5), ambos bloqueados.
+(Cierre: 2026-12-20 16:37)
