@@ -1,5 +1,6 @@
 ---
 import Analytics from '@vercel/analytics/astro';
+import { ClientRouter } from 'astro:transitions';
 import '../styles/global.css';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -24,19 +25,32 @@ const { title = 'Ni Tan Programador', lang, translations } = Astro.props;
     <meta name="generator" content={Astro.generator} />
     <title>{title}</title>
     <Analytics />
+    <ClientRouter />
     <script is:inline>
       // Corre antes de pintar para que no haya parpadeo de tema.
       const stored = localStorage.getItem('theme');
       const prefersLight = matchMedia('(prefers-color-scheme: light)').matches;
       document.documentElement.dataset.theme =
         stored ?? (prefersLight ? 'light' : 'dark');
+      document.documentElement.classList.add('js');
+      // Al cambiar de página Astro reemplaza los atributos de <html>: hay que pasarle el tema y la marca js a la página nueva.
+      document.addEventListener('astro:before-swap', (e) => {
+        const root = e.newDocument.documentElement;
+        root.dataset.theme = document.documentElement.dataset.theme;
+        root.classList.add('js');
+      });
     </script>
   </head>
   <body class="flex min-h-screen flex-col">
     <Header lang={lang} translations={translations} />
-    <main class="mx-auto w-full max-w-page flex-1 px-6 py-12">
+    <main data-reveal class="mx-auto w-full max-w-page flex-1 px-6 py-12">
       <slot />
     </main>
     <Footer />
+    <script>
+      import { playEntrance } from '../lib/motion';
+
+      document.addEventListener('astro:page-load', playEntrance);
+    </script>
   </body>
 </html>

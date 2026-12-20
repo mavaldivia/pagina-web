@@ -157,3 +157,14 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: el blog no tiene visitas ni posts todavía, y un dominio es un gasto anual que no cambia nada de lo que se publica. El nombre sí se define ahora para que la cabecera deje de decir "Blog".
 **Descartado**: comprar el dominio ahora.
 **Por qué se descartó**: Mauricio prefiere no pagar hasta saber si el blog le engancha. Costo de referencia en `todos.md` (`[D2]`). Si más adelante cambia la URL, hay que dejar redirects desde la anterior y revisar que `[C4]` use la URL nueva.
+
+---
+
+## 2026-12-20 — Sistema de motion base: GSAP, ClientRouter de Astro y tokens en código
+
+**Elegido**: `gsap` instalado y los valores de `docs/motion.md` pasados a `src/lib/motion.ts` (figura 1,0 s `power4.out`; interfaz 0,4 s `power3.out` con 12 px; desplazamiento 0,8 s `power2.inOut`; página 0,3 s). Cambio de página con `<ClientRouter />` en `BaseLayout.astro`, con el fundido de 0,3 s en `global.css` (`--motion-page-duration`, mismo valor que el token). La entrada de la interfaz corre con GSAP sobre los elementos con `data-reveal` (hoy solo `<main>`) en cada `astro:page-load`. Con `prefers-reduced-motion` no corre GSAP, el contenido no parte oculto y una regla global anula transiciones y animaciones CSS.
+**Razón**: el router deja el cambio de página sin recarga y es la base de `[M3]`. Tener los valores en un solo archivo evita números sueltos en cada animación.
+**Ajustes por el router**: Astro reemplaza los atributos de `<html>` en cada cambio de página, así que el script del tema pasa `data-theme` y la clase `js` a la página nueva en `astro:before-swap`; el botón de tema usa un listener en `document`, porque el botón se reemplaza en cada navegación. `<Analytics />` no se tocó (es un custom element y se vuelve a crear con cada página).
+**Descartado**: CSS nativo (`@view-transition`) sin router.
+**Por qué se descartó**: no funciona en Firefox y `[M3]` probablemente habría obligado a migrar al router de todas formas.
+**Pendiente de ojo**: cómo se ve en la práctica la combinación de fundido de página y entrada del contenido (se superponen); Mauricio lo ajusta viéndolo.

@@ -32,6 +32,11 @@
   --accent-coral: #fb7185;
 }
 
+/* Mismo valor que motion.page en src/lib/motion.ts. */
+:root {
+  --motion-page-duration: 0.3s;
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-fg: var(--fg);
@@ -75,4 +80,27 @@
   letter-spacing: 0.14em;
   line-height: 1.5;
   text-transform: uppercase;
+}
+
+/* Cambio de página: fundido de la duración del token. */
+::view-transition-group(root) {
+  animation-duration: var(--motion-page-duration);
+}
+
+/* La entrada de la interfaz parte oculta para que no haya parpadeo antes de que corra GSAP. */
+@media (prefers-reduced-motion: no-preference) {
+  html.js [data-reveal] {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

@@ -24,6 +24,7 @@
 ### Motion
 
 - [x] **[M1] Referencias de animación** (2026-12-11): 7 capturas de Dot CSV, análisis de 2 videos (`docs/referencias/analisis_dotcsv.md`, scripts en `tools/motion/`) y lenguaje de motion en `docs/motion.md`. Las decisiones de movimiento y el método de creación (8 pasos) los fijó Claude por delegación de Mauricio; son provisionales hasta ver una animación corriendo.
+- [x] **[M2] Sistema de motion base** (2026-12-20): `gsap` instalado y tokens de `docs/motion.md` en `src/lib/motion.ts` (el de página también como `--motion-page-duration` en `global.css`). Cambio de página con `<ClientRouter />` y fundido de 0,3 s; entrada de la interfaz con GSAP sobre `[data-reveal]` (hoy `<main>`). `prefers-reduced-motion` resuelto por código (sin GSAP, sin contenido oculto, transiciones CSS anuladas), sin probarlo en el navegador. Para que el router no rompa nada, el tema pasa a la página nueva en `astro:before-swap` y el botón de tema usa un listener en `document`. Verificado en `preview`: navegación sin recarga, tema conservado, entrada de ~0,4 s y sin errores en consola; `build`, `lint` y `format:check` pasan. Queda por ver a ojo cómo se combinan fundido y entrada. Decisión en `docs/decisiones.md`.
 
 ### Transversal
 

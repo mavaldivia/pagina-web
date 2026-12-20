@@ -90,3 +90,9 @@ Claude: mostró las labores de D2 (D1 ya cerrado, sin bloqueo). Respondió que n
 Mauricio: no pagará por ahora; pidió anotar el costo en el to do, dejar el nombre "Ni Tan Programador" y recordarle la URL. Después pidió dejar la limpieza de la URL como pendiente aparte.
 Claude: buscó precios (`.cl` unos US$11,5 al año con IVA según NIC Chile; `.com` unos US$10,5 en Cloudflare Registrar) y los dejó en D2 como pospuesto. Aplicó el nombre en `Header.astro` y `BaseLayout.astro`, lo registró en `done.md` y `decisiones.md`, y creó `[D4] URL limpia en Vercel` como pendiente. `lint` y `format:check` pasan.
 (Cierre: 2026-12-20 12:43)
+
+## SECCIÓN 13
+Mauricio: pidió `/todos`, eligió la sección Motion y de ahí el primer ítem, [M2] Sistema de motion base. Dijo que mi primera explicación era demasiado técnica y pidió lenguaje más simple. Con la explicación simple eligió la opción A (ClientRouter de Astro) y pidió que le fuera contando lo que detecte visualmente.
+Claude: mostró los próximos 3 de Motion (M2, M6, M3), verificó que F5 y M1 estaban cerrados y planteó la decisión entre ClientRouter y CSS nativo; la reexpliqué sin jerga. Implementé: `gsap`, tokens en `src/lib/motion.ts`, `<ClientRouter />` en `BaseLayout.astro`, fundido de página de 0,3 s, entrada de la interfaz con GSAP sobre `[data-reveal]` y regla de `prefers-reduced-motion`. Ajusté el tema (`astro:before-swap`) y el botón de tema (listener en `document`) para que sigan andando con el router.
+Claude: verifiqué en `preview` que navega sin recarga, conserva el tema, anima la entrada en ~0,4 s y no da errores en consola; `build`, `lint` y `format:check` pasan. Reduced-motion queda resuelto por código, sin probar en el navegador. Registré la decisión en `docs/decisiones.md`, actualicé `docs/motion.md` y moví M2 de `todos.md` a `done.md`. Queda por ver a ojo cómo se combinan fundido y entrada.
+(Cierre: 2026-12-20 12:54)

@@ -50,7 +50,7 @@ El detalle de cada escena, la estructura de la historia de los dos videos y las 
 
 ## Movimiento
 
-Valores iniciales (2026-12-11), decididos por Claude con mi visto bueno provisional. Los de las figuras explicativas salen de las mediciones de abajo; los de la interfaz no tienen referencia en el video y son una apuesta sobria. Se pasan a tokens en `[M2]`.
+Valores iniciales (2026-12-11), decididos por Claude con mi visto bueno provisional. Los de las figuras explicativas salen de las mediciones de abajo; los de la interfaz no tienen referencia en el video y son una apuesta sobria. Desde `[M2]` (2026-12-20) viven como tokens en `src/lib/motion.ts` (el de página también en `--motion-page-duration`, en `global.css`): si cambia un valor, se cambia ahí y se anota acá.
 
 - Entrada de una figura explicativa: 1,0 s, `power4.out`, sin rebote.
 - Entrada en la interfaz (cabecera, tarjetas, listas): 0,4 s, `power3.out`, solo opacidad y un desplazamiento de 12 px.
