@@ -45,9 +45,13 @@
 
 ### Deploy
 
-- [ ] **[D2] Nombre del blog y dominio**. (I:6 C:2 H:5 → 2.74)
-  - Mauricio: decidir el nombre y comprar el dominio.
-  - Claude: apuntar el dominio en Vercel `[dep: D1]`.
+- [ ] **[D4] URL limpia en Vercel**: cambiar el subdominio `.vercel.app` por uno que use el nombre del blog, sin pagar. Hoy es `pagina-web-nine-ivory.vercel.app`. (I:3 C:1 H:2 → 2.45)
+  - Mauricio: en Settings > Domains del proyecto, cambiar a algo como `ni-tan-programador.vercel.app` (depende de que esté libre).
+  - Claude: revisar que no queden referencias a la URL anterior en el repo y, cuando exista `[C4]`, que sitemap, RSS y `hreflang` usen la nueva `[dep: C4]`.
+- [ ] **[D2] Dominio propio (pospuesto, sin fecha)**: hoy el blog vive en `pagina-web-nine-ivory.vercel.app`. El nombre ya está decidido ("Ni Tan Programador", ver `done.md`); falta decidir si se compra dominio. (I:4 C:2 H:3 → 1.73)
+  - Costo de referencia, a verificar al comprar: `.cl` unos US$11,5 al año con IVA según la [tabla de NIC Chile](https://nic.cl/dominios/fees-usd.html) (vigente desde nov 2023; un calculador de terceros lo pone en $9.940 + IVA); `.com` unos US$10,5 al año en Cloudflare Registrar, con la renovación al mismo precio, y más caro en otros registradores como Namecheap, donde la renovación sube.
+  - Mauricio: decidir si compra el dominio y cuál (`.cl` o `.com`).
+  - Claude: apuntar el dominio en Vercel `[dep: D1]`; si cambia la URL, revisar que `[C4]` (sitemap, RSS, `hreflang`) use la nueva.
 
 ### Transversal
 

@@ -148,3 +148,12 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: el blog ya está en Vercel (plan Hobby), así que no suma cuenta ni servicio nuevo. Es lo mínimo que funciona.
 **Descartado**: Plausible.
 **Por qué se descartó**: es de pago o hay que alojarlo, y agrega un servicio más para un blog que recién parte. Si algún día se migra de plataforma, se cambia por Plausible.
+
+---
+
+## 2026-12-20 — Nombre del blog "Ni Tan Programador" y dominio propio pospuesto
+
+**Elegido**: el blog se llama "Ni Tan Programador" por ahora (cabecera y título por defecto). Sigue en `pagina-web-nine-ivory.vercel.app`, sin dominio propio.
+**Razón**: el blog no tiene visitas ni posts todavía, y un dominio es un gasto anual que no cambia nada de lo que se publica. El nombre sí se define ahora para que la cabecera deje de decir "Blog".
+**Descartado**: comprar el dominio ahora.
+**Por qué se descartó**: Mauricio prefiere no pagar hasta saber si el blog le engancha. Costo de referencia en `todos.md` (`[D2]`). Si más adelante cambia la URL, hay que dejar redirects desde la anterior y revisar que `[C4]` use la URL nueva.

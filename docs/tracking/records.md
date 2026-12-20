@@ -83,3 +83,10 @@ Claude: confirmó que D1, su dependencia, estaba cerrado, y que Vercel Analytics
 Mauricio: probó el sitio y confirmó que las visitas aparecen en la pestaña Analytics de Vercel.
 Claude: cerró D3, lo pasó a `done.md` y lo sacó de `todos.md`. En Deploy queda solo D2 (nombre del blog y dominio).
 (Cierre: 2026-12-16 06:50)
+
+## SECCIÓN 12
+Mauricio: abrió con /todos y eligió la sección Deploy y el ítem D2 (nombre y dominio). Preguntó si es obligatorio comprar un dominio.
+Claude: mostró las labores de D2 (D1 ya cerrado, sin bloqueo). Respondió que no es obligatorio: el blog funciona en `pagina-web-nine-ivory.vercel.app`; recomendó definir el nombre ahora y dejar la compra para después.
+Mauricio: no pagará por ahora; pidió anotar el costo en el to do, dejar el nombre "Ni Tan Programador" y recordarle la URL. Después pidió dejar la limpieza de la URL como pendiente aparte.
+Claude: buscó precios (`.cl` unos US$11,5 al año con IVA según NIC Chile; `.com` unos US$10,5 en Cloudflare Registrar) y los dejó en D2 como pospuesto. Aplicó el nombre en `Header.astro` y `BaseLayout.astro`, lo registró en `done.md` y `decisiones.md`, y creó `[D4] URL limpia en Vercel` como pendiente. `lint` y `format:check` pasan.
+(Cierre: 2026-12-20 12:43)
