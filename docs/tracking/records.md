@@ -148,3 +148,9 @@ Claude: Tomó `[C3]` (dependencias cerradas, decisiones ya tomadas, sin labor de
 Claude: Probó un ítem "Estantería" en el menú, pero partía la cabecera en dos líneas; quedó el enlace desde la categoría "Libros", anotado en `decisiones.md`. Cerró `[C3]` en `done.md`. Cargar los libros reales es de Mauricio y, mientras no haya ninguno, `build` avisa que la colección está vacía.
 Mauricio: Invocó `/guardar` en la rama `auto/20261221-1825`: commit y push a esa rama, sin cambiar de rama ni unir a `main`.
 (Cierre: 2026-12-21 18:27)
+
+## SECCIÓN 22
+Mauricio: invocó /no_estoy para que Claude cerrara solo el siguiente ítem del TO DO, y luego /guardar, con commit y push a la rama auto/20261221-1825 sin unir a main.
+Claude: cerró [M3]: revelado al scroll con ScrollTrigger en listas de posts y tarjetas de libros, sin tocar el fundido entre páginas. build, lint y format:check pasan; probado en Chrome sin ventana con contenido temporal ya borrado.
+Claude: quedan anotados que al volver atrás un par de elementos a veces no se anima, que falta el ajuste a ojo del fundido y la entrada, y que sigue corriendo un astro preview del día anterior en el puerto 4399, que no se tocó.
+(Cierre: 2026-12-21 18:30)

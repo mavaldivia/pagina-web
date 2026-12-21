@@ -68,9 +68,17 @@ const {
     </main>
     <Footer lang={lang} />
     <script>
-      import { playEntrance } from '../lib/motion';
+      import {
+        playEntrance,
+        playScrollReveal,
+        stopScrollReveal,
+      } from '../lib/motion';
 
-      document.addEventListener('astro:page-load', playEntrance);
+      document.addEventListener('astro:page-load', () => {
+        playEntrance();
+        playScrollReveal();
+      });
+      document.addEventListener('astro:before-swap', stopScrollReveal);
     </script>
   </body>
 </html>

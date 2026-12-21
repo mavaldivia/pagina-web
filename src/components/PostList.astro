@@ -14,7 +14,7 @@ const t = useTranslations(lang);
 
 <ul class="divide-y divide-line border-y border-line">
   {posts.map((post) => (
-    <li class="py-4">
+    <li data-scroll-reveal class="py-4">
       <p class="label text-muted">
         <time datetime={post.data.date.toISOString()}>
           {formatPostDate(lang, post.data.date)}

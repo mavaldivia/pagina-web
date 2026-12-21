@@ -226,3 +226,12 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: el menú ya tiene "Libros" y el enlace en la categoría no lo recarga.
 **Descartado**: un ítem "Estantería" en el menú; que "Libros" del menú apunte a la estantería.
 **Por qué se descartó**: con el ítem extra la cabecera se partía en dos líneas en escritorio; cambiar el destino de "Libros" dejaba sin entrada a los posts de esa categoría.
+
+---
+
+## 2026-12-21 — Revelado al scroll: `ScrollTrigger` solo en lo que parte bajo la pantalla
+
+**Elegido**: listas de posts y tarjetas de libros entran con la animación de interfaz al llegar con el scroll. Se ocultan desde JS y solo las que parten bajo la pantalla. El cambio de página queda como estaba (`ClientRouter` y fundido de 0,3 s).
+**Razón**: lo que ya se ve lo cubre la entrada de la página, y sin JS o con `prefers-reduced-motion` no queda contenido escondido.
+**Descartado**: ocultar por CSS todo lo marcado, como en `[data-reveal]`; transición de elemento compartido (`transition:name`) entre el listado y el post.
+**Por qué se descartó**: ocultar por CSS suma un segundo fundido sobre lo visible y depende de que el script corra; la transición compartida la dejó fuera Mauricio por ahora.

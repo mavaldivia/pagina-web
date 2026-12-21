@@ -16,7 +16,7 @@ const reviews = new Set((await getPublishedPosts(lang)).map(postSlug));
 
 <ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
   {books.map(({ data }) => (
-    <li class="flex gap-4 rounded-lg border border-line p-4">
+    <li data-scroll-reveal class="flex gap-4 rounded-lg border border-line p-4">
       {data.cover && (
         <img
           src={data.cover}

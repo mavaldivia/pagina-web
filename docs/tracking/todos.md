@@ -26,10 +26,6 @@
 
 > Estilo de referencia: motion graphics de Dot CSV (YouTube / Instagram). Debe ser original y minimalista. Todo en código con GSAP + SVG, incluido el hero (ver `docs/decisiones.md`, 2026-12-20); el componente Lottie queda listo por si más adelante hay piezas de After Effects.
 
-- [ ] **[M3] Transiciones entre páginas y animaciones de scroll**: sutiles, coherentes con el sistema de motion. (I:6 C:4 H:4 → 1.22) `[dep: M2, C2]`
-  - Claude: implementar.
-  - Estado (2026-12-21): enfoque decidido por Mauricio, así que no hace falta `/egm-lite`. Se mantiene el `ClientRouter` y el fundido de 0,3 s, y se suma solo revelado al scroll con `ScrollTrigger` (viene en el paquete `gsap`, sin dependencia nueva) en listas y tarjetas, con los tokens de `motion.ts`. Descartado por ahora: transición de elemento compartido (`transition:name`) entre el listado y el post. Con `prefers-reduced-motion` no corre y el contenido no parte oculto; los triggers se limpian en `astro:before-swap` y se recrean en `astro:page-load`. El ajuste a ojo de Mauricio (se superponen el fundido de página y la entrada del contenido, ver `decisiones.md`, 2026-12-20) no es parte del cierre: lo revisa él después, sobre el ítem ya cerrado.
-  - Skills: `/egm-lite` para decidir el enfoque (View Transitions de Astro o GSAP) y dejarlo en `decisiones.md`; `/firecrawl` (`developer-index`) para la doc vigente de View Transitions y ScrollTrigger, y `firecrawl-interact` para ver cómo resuelven las transiciones los sitios de referencia.
 - [ ] **[M5] Animaciones explicativas en posts**: componente reutilizable para incrustar una animación en un post MDX, más una primera animación (ej. algoritmo o concepto de ML). (I:8 C:6 H:6 → 1.15) `[dep: M2, C5]`
   - Claude: componente y primer ejemplo.
   - Mauricio: elegir el concepto a animar.

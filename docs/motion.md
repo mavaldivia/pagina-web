@@ -54,6 +54,7 @@ Valores iniciales (2026-12-11), decididos por Claude con mi visto bueno provisio
 
 - Entrada de una figura explicativa: 1,0 s, `power4.out`, sin rebote.
 - Entrada en la interfaz (cabecera, tarjetas, listas): 0,4 s, `power3.out`, solo opacidad y un desplazamiento de 12 px.
+- Revelado al scroll en listas y tarjetas (`[M3]`): la misma entrada de la interfaz, solo para lo que parte bajo la pantalla, con 0,08 s entre elementos (`motion.ui.stagger`, tope de 0,4 s en total).
 - Orden: de a uno, en el orden de la explicación. En un post el ritmo lo pone el lector con el scroll, no un tiempo fijo.
 - Desplazamiento de la figura o de la cámara: 0,8 s, `power2.inOut`, y después queda quieta.
 - Transición de página: 0,3 s, fundido.
