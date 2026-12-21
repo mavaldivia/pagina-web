@@ -162,3 +162,9 @@ Mauricio: Aceptó commit y push de `todos.md` a `main`, y que el ajuste a ojo de
 Claude: Dejó anotado en `[M3]` que el ajuste visual no es parte del cierre y subió `todos.md` a `main`. Revisó la rama `auto/20261221-1825` (cierra `[C3]` y `[M3]`): `build`, `lint` y `format:check` pasan y no quedaron archivos temporales. Dejó a la vista el aviso de elementos que a veces no se animan al volver atrás, los textos de interfaz nuevos sin leer por Mauricio y el `astro preview` del puerto 4399 que no se tocó. Quedó pendiente decidir si la rama se une a `main`.
 Mauricio: Invocó `/guardar`.
 (Cierre: 2026-12-21 18:37)
+
+## SECCIÓN 24
+Mauricio: Preguntó si `auto/20261221-1825` era la primera rama extra del proyecto, qué implica tener varias ramas y si en Claude trabaja en una sola. Después preguntó qué habría que revisar para hacer el merge a `main`.
+Claude: Confirmó con `git branch -a` y el historial que es la primera: solo existen `main` y esa rama, y todo lo anterior se hizo directo en `main`. Explicó que Claude Code trabaja en la rama activa y que solo `/independencia` crea una `auto/` a propósito, para que `main` (producción en Vercel) no se toque si algo sale mal. Sobre el merge: dijo que no hay nada técnico por revisar y que quedan tres cosas de Mauricio: leer los textos nuevos de la interfaz, mirar `/es/category/books/` y `/es/books/` en `dev`, y decidir si se publica una estantería vacía. Ofreció levantar `npm run dev` y unir con fast-forward cuando dé el visto bueno.
+Mauricio: Invocó `/guardar` otra vez.
+(Cierre: 2026-12-21 20:10)
