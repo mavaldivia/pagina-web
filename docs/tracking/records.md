@@ -128,3 +128,8 @@ Mauricio: Pidió `/todos` y eligió la sección Motion (`[M3]` y `[M5]`, ambos c
 Claude: Descartó `[C5]` (labor de Mauricio y `[dep: T2]` abierta) y `[C4]` (depende de `[C2]`), y tomó `[C2]`. Implementó las rutas `/{lang}/posts/`, `/posts/{slug}/`, `/category/{cat}/` y `/tag/{tag}/`, con `PostList.astro` compartido con la portada, enlaces de categoría reales en la cabecera, helpers en `src/i18n/posts.ts` (slug de tags sin tildes, posts publicados, tags por idioma) y `.prose` en `global.css` sin sumar dependencias.
 Claude: Verificó con 3 posts temporales (ya borrados): `build`, `lint` y `format:check` pasan, selector de idioma con y sin traducción, estado vacío de categorías y post a ojo en `preview` sin errores de consola. No probó modo oscuro ni móvil. Cerró `[C2]` en `done.md`, anotó la decisión en `decisiones.md` y dejó anotado que Shiki usa su tema oscuro por defecto en ambos modos. Desbloqueó `[C4]`, `[C3]` y la dependencia de `[M3]`.
 (Cierre: 2026-12-20 16:59)
+
+## SECCIÓN 19
+Mauricio: Pidió incluir en los to dos, en cada ítem, dónde pueden aportar `/egm` y `/firecrawl`, y que al ejecutar el ítem se ocupen esas skills.
+Claude: Revisó qué es egm (plugin Elephant-Goldfish: diseñar y revisar con revisores sin el contexto de la conversación) y notó que sus skills no se dejan invocar por Claude, solo por Mauricio. Agregó en `todos.md` una convención de skills y una línea `Skills:` en C5, C4, C3, M3, M5, T2 y D2 (egm-review-loop en C5 y T2, egm-lite en M3, egm en M5; firecrawl para docs vigentes, fuentes, datos de libros, auditoría SEO y precios de dominio). Dejó una línea equivalente en `CLAUDE.md`, en "Flujo de trabajo". No se invocó ninguna de las dos skills; solo quedó escrito dónde van.
+(Cierre: 2026-12-21 18:02)

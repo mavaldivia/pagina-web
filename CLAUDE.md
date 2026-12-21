@@ -36,6 +36,6 @@
 - Agregar backend, base de datos o estado global
 
 ## Flujo de trabajo
-- `docs/tracking/todos.md`: pendientes priorizados por sección (`/todos`)
+- `docs/tracking/todos.md`: pendientes priorizados por sección (`/todos`). Cada ítem indica en `Skills:` dónde aportan `/egm` y `/firecrawl`; al ejecutarlo se ocupan (`/egm` lo lanza Mauricio, Claude deja el comando listo)
 - `docs/tracking/done.md`: ítems completados
 - `docs/decisiones.md`: qué se eligió y qué se descartó, con razón
