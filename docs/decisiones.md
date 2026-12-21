@@ -217,3 +217,12 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: imagen Open Graph; el contenido completo del post en el feed; sufijo con el nombre del sitio en `<title>`; una página `/` en el sitemap.
 **Por qué se descartó**: la imagen Open Graph es una pieza de diseño que no existe todavía (las tarjetas salen sin imagen, `twitter:card` es `summary`). El contenido completo en el feed pide `markdown-it` y `sanitize-html` para un blog sin posts; título, descripción y enlace bastan. El sufijo cambia el título de pestaña que ya aprobó Mauricio, sin que lo haya pedido. `/` es solo un redirect a `/es/` y no se lista.
 **Pendiente conocido**: auditar el sitio desplegado con `firecrawl-seo-audit` tras el próximo push. `og:locale` quedó en `es_CL` y `en_US`.
+
+---
+
+## 2026-12-21 — Estantería de libros: se entra desde la categoría "Libros", sin ítem propio en el menú
+
+**Elegido**: la estantería (`/{lang}/books/`) se enlaza con "Ver la estantería" desde `/{lang}/category/books/`. Dentro de cada grupo los libros van por título. La portada es un campo `cover` que solo acepta rutas bajo `/books/`.
+**Razón**: el menú ya tiene "Libros" y el enlace en la categoría no lo recarga.
+**Descartado**: un ítem "Estantería" en el menú; que "Libros" del menú apunte a la estantería.
+**Por qué se descartó**: con el ítem extra la cabecera se partía en dos líneas en escritorio; cambiar el destino de "Libros" dejaba sin entrada a los posts de esa categoría.

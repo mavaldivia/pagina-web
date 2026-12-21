@@ -141,3 +141,10 @@ Claude: Implementó `site` en `astro.config.mjs`, sitemap con i18n, `robots.txt`
 Claude: Verificó con `build`, `lint` y `format:check` y con 3 posts temporales (ya borrados): feed, sitemap y `<head>` correctos, y un post sin traducción no apunta a una página inexistente. Cerró `[C4]` en `done.md`, anotó la decisión en `decisiones.md` y actualizó README y la línea de `[D2]`. Quedaron pendientes: la `description` del sitio es un primer borrador de Claude para que Mauricio la revise, no hay imagen Open Graph, y falta `firecrawl-seo-audit` en producción después del push.
 Mauricio: Invocó `/guardar`.
 (Cierre: 2026-12-21 18:11)
+
+## SECCIÓN 21
+Mauricio: Invocó `/no_estoy`.
+Claude: Tomó `[C3]` (dependencias cerradas, decisiones ya tomadas, sin labor de Mauricio). Implementó la estantería en `/{lang}/books/` con los grupos Leyendo y Leídos, los campos `year`, `cover` y `review` en `books`, y borró `ejemplo.md`. La verificó con libros y reseñas temporales (ya borrados), capturas a 1280 y 500 px, `build`, `lint` y `format:check`.
+Claude: Probó un ítem "Estantería" en el menú, pero partía la cabecera en dos líneas; quedó el enlace desde la categoría "Libros", anotado en `decisiones.md`. Cerró `[C3]` en `done.md`. Cargar los libros reales es de Mauricio y, mientras no haya ninguno, `build` avisa que la colección está vacía.
+Mauricio: Invocó `/guardar` en la rama `auto/20261221-1825`: commit y push a esa rama, sin cambiar de rama ni unir a `main`.
+(Cierre: 2026-12-21 18:27)

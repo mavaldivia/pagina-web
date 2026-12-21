@@ -21,10 +21,6 @@
   - Mauricio: escribir o elegir el tema del primer post.
   - Skills: `/egm-review-loop` sobre el post en ES y EN contra "Lo que no hay que hacer" de `voz_y_estilo.md` (lo que delata a una IA); `/firecrawl` (`search`, `scrape`) para fuentes públicas del tema y `firecrawl-qa` sobre el post ya desplegado (links, móvil, consola).
   - `[dep: T2]` el texto de los posts sale con la voz ya calibrada.
-- [ ] **[C3] Página de libros**: estantería con leyendo/leído, autor y nota, enlazada a la reseña. (I:5 C:3 H:3 → 1.29) `[dep: C2]`
-  - Claude: implementar.
-  - Estado (2026-12-21): decidido por Mauricio. Ruta `/{lang}/books/` con grupos Leyendo y Leídos. El libro enlaza su reseña con un campo opcional `review` (slug del post; como el slug es igual en ES y EN, el enlace sale en el idioma que se ve y se omite si esa traducción no existe). Tarjetas con portada: campos opcionales `cover` (imagen en `public/books/`, servida desde el repo, sin enlazar a sitios externos) y `year` en el schema de `books`; sin `cover` la tarjeta cae a solo texto. Estado vacío cuando no hay libros. Se verifica con libros temporales (borrarlos al terminar) y se reemplaza el `ejemplo.md` por la estantería vacía. Cargar los libros reales, con su nota y reseña, es de Mauricio y no es parte del cierre.
-  - Skills: `/firecrawl` (`search`, `scrape`) para traer los datos públicos de cada libro (autor, año, portada) en vez de tipearlos; la nota y la reseña son de Mauricio y no se rellenan.
 
 ### Motion
 

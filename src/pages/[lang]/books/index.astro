@@ -1,0 +1,35 @@
+---
+import { getCollection } from 'astro:content';
+import BookShelf from '../../../components/BookShelf.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { languages, useTranslations, type Lang } from '../../../i18n/ui';
+
+export function getStaticPaths() {
+  return languages.map((lang) => ({ params: { lang } }));
+}
+
+const lang = Astro.params.lang as Lang;
+const t = useTranslations(lang);
+const books = (await getCollection('books')).sort((a, b) =>
+  a.data.title.localeCompare(b.data.title, lang),
+);
+const groups = (['reading', 'read'] as const)
+  .map((status) => ({
+    status,
+    books: books.filter((b) => b.data.status === status),
+  }))
+  .filter((g) => g.books.length > 0);
+---
+
+<BaseLayout lang={lang} title={t('books.title')}>
+  <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">
+    {t('books.title')}
+  </h1>
+  {groups.length === 0 && <p class="mt-8 text-muted">{t('books.empty')}</p>}
+  {groups.map((group) => (
+    <section class="mt-10">
+      <h2 class="label text-muted">{t(`books.${group.status}`)}</h2>
+      <BookShelf lang={lang} books={group.books} />
+    </section>
+  ))}
+</BaseLayout>

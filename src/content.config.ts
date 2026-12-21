@@ -15,6 +15,7 @@ const posts = defineCollection({
   }),
 });
 
+// `review` es el slug del post con la reseña; `cover`, una imagen guardada en `public/books/`.
 const books = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/books' }),
   schema: z.object({
@@ -22,6 +23,9 @@ const books = defineCollection({
     author: z.string(),
     status: z.enum(['reading', 'read']),
     rating: z.number().min(1).max(5).optional(),
+    year: z.number().int().optional(),
+    cover: z.string().startsWith('/books/').optional(),
+    review: z.string().optional(),
   }),
 });
 

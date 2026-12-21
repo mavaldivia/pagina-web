@@ -1,0 +1,52 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { getPublishedPosts, postPath, postSlug } from '../i18n/posts';
+import { useTranslations, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang: Lang;
+  books: CollectionEntry<'books'>[];
+}
+
+const { lang, books } = Astro.props;
+const t = useTranslations(lang);
+// La reseña sale en el idioma que se está viendo; si esa traducción no existe, no hay enlace.
+const reviews = new Set((await getPublishedPosts(lang)).map(postSlug));
+---
+
+<ul class="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+  {books.map(({ data }) => (
+    <li class="flex gap-4 rounded-lg border border-line p-4">
+      {data.cover && (
+        <img
+          src={data.cover}
+          alt=""
+          width="80"
+          height="120"
+          loading="lazy"
+          class="h-30 w-20 shrink-0 rounded object-cover"
+        />
+      )}
+      <div class="min-w-0">
+        <h3 class="font-medium leading-snug">{data.title}</h3>
+        <p class="mt-1 text-sm text-muted">
+          {data.author}
+          {data.year && ` · ${data.year}`}
+        </p>
+        {data.rating && (
+          <p class="label mt-2 text-muted">
+            {t('books.rating')} {data.rating}/5
+          </p>
+        )}
+        {data.review && reviews.has(data.review) && (
+          <a
+            href={postPath(lang, data.review)}
+            class="mt-2 inline-block text-sm text-accent underline underline-offset-4 hover:no-underline"
+          >
+            {t('books.review')}
+          </a>
+        )}
+      </div>
+    </li>
+  ))}
+</ul>
