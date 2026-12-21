@@ -154,3 +154,11 @@ Mauricio: invocó /no_estoy para que Claude cerrara solo el siguiente ítem del 
 Claude: cerró [M3]: revelado al scroll con ScrollTrigger en listas de posts y tarjetas de libros, sin tocar el fundido entre páginas. build, lint y format:check pasan; probado en Chrome sin ventana con contenido temporal ya borrado.
 Claude: quedan anotados que al volver atrás un par de elementos a veces no se anima, que falta el ajuste a ojo del fundido y la entrada, y que sigue corriendo un astro preview del día anterior en el puerto 4399, que no se tocó.
 (Cierre: 2026-12-21 18:30)
+
+## SECCIÓN 23
+Mauricio: Corrió `/todos main` y eligió la sección Motion. Después invocó `/independencia` para que Claude avanzara solo con el TO DO mientras él no estaba.
+Claude: Fundamentos (main) no tenía pendientes, así que mostró Motion (`[M3]` y `[M5]`). Para `/independencia` vio que no había ramas `auto/` y que `todos.md` tenía sin commit las decisiones de `[C3]` y `[M3]`. Dejó claro que `[C3]` calificaba para `/no_estoy` y que `[M3]` era ambiguo por su "ajuste a ojo"; `[C5]`, `[M5]`, `[T2]` y `[D2]` esperan algo de Mauricio y no se tocaron.
+Mauricio: Aceptó commit y push de `todos.md` a `main`, y que el ajuste a ojo de `[M3]` quede fuera del cierre. Corrió el script con máximo 2 ítems y avisó cuando terminó.
+Claude: Dejó anotado en `[M3]` que el ajuste visual no es parte del cierre y subió `todos.md` a `main`. Revisó la rama `auto/20261221-1825` (cierra `[C3]` y `[M3]`): `build`, `lint` y `format:check` pasan y no quedaron archivos temporales. Dejó a la vista el aviso de elementos que a veces no se animan al volver atrás, los textos de interfaz nuevos sin leer por Mauricio y el `astro preview` del puerto 4399 que no se tocó. Quedó pendiente decidir si la rama se une a `main`.
+Mauricio: Invocó `/guardar`.
+(Cierre: 2026-12-21 18:37)
