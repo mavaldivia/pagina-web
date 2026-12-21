@@ -133,3 +133,11 @@ Claude: Verificó con 3 posts temporales (ya borrados): `build`, `lint` y `forma
 Mauricio: Pidió incluir en los to dos, en cada ítem, dónde pueden aportar `/egm` y `/firecrawl`, y que al ejecutar el ítem se ocupen esas skills.
 Claude: Revisó qué es egm (plugin Elephant-Goldfish: diseñar y revisar con revisores sin el contexto de la conversación) y notó que sus skills no se dejan invocar por Claude, solo por Mauricio. Agregó en `todos.md` una convención de skills y una línea `Skills:` en C5, C4, C3, M3, M5, T2 y D2 (egm-review-loop en C5 y T2, egm-lite en M3, egm en M5; firecrawl para docs vigentes, fuentes, datos de libros, auditoría SEO y precios de dominio). Dejó una línea equivalente en `CLAUDE.md`, en "Flujo de trabajo". No se invocó ninguna de las dos skills; solo quedó escrito dónde van.
 (Cierre: 2026-12-21 18:02)
+
+## SECCIÓN 20
+Mauricio: Invocó `/todos` y, al elegir sección, respondió `/no_estoy`: que Claude haga solo el siguiente ítem que pueda cerrar sin él.
+Claude: Descartó `[C5]` (labor de Mauricio y `[dep: T2]` abierta) y tomó `[C4]`, que tenía las dependencias cerradas y ninguna labor de Mauricio. Leyó la doc vigente de `@astrojs/sitemap` y `@astrojs/rss` con `/firecrawl developer-index`. Un `astro check` que lancé quedó esperando que se instalara `@astrojs/check`; lo detuve por su PID.
+Claude: Implementó `site` en `astro.config.mjs`, sitemap con i18n, `robots.txt`, feed por idioma en `/{lang}/rss.xml` con enlace en el pie, y `SeoHead.astro` con `description`, `canonical`, `hreflang`, Open Graph y `twitter:card`. Agregó `description` opcional al schema de `posts` y `siteName` en `src/lib/site.ts`.
+Claude: Verificó con `build`, `lint` y `format:check` y con 3 posts temporales (ya borrados): feed, sitemap y `<head>` correctos, y un post sin traducción no apunta a una página inexistente. Cerró `[C4]` en `done.md`, anotó la decisión en `decisiones.md` y actualizó README y la línea de `[D2]`. Quedaron pendientes: la `description` del sitio es un primer borrador de Claude para que Mauricio la revise, no hay imagen Open Graph, y falta `firecrawl-seo-audit` en producción después del push.
+Mauricio: Invocó `/guardar`.
+(Cierre: 2026-12-21 18:11)

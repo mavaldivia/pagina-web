@@ -207,3 +207,13 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Descartado**: `@tailwindcss/typography`; rutas traducidas (`/es/categoria/`).
 **Por qué se descartó**: el plugin suma una dependencia para unas 100 líneas de CSS y su look no sigue los tokens del tema; las rutas traducidas complican el selector de idioma sin beneficio claro para un blog nuevo.
 **Pendiente conocido**: los bloques de código usan el tema por defecto de Shiki (oscuro en los dos modos); si molesta en modo claro, se configura Shiki con un tema doble. `[M5]` traerá MDX (`@astrojs/mdx` aún no está instalado).
+
+---
+
+## 2026-12-21 — RSS, sitemap y SEO: `site` fijo, `hreflang` en el `<head>` y sin imagen Open Graph
+
+**Elegido**: `site: 'https://ni-tan-programador.vercel.app'` en `astro.config.mjs`; sitemap con `@astrojs/sitemap` y su opción `i18n` (genera los `hreflang` del sitemap solo entre páginas que existen); un feed por idioma en `/{lang}/rss.xml` con `@astrojs/rss`; y un componente `SeoHead.astro` que escribe en el `<head>` `description`, `canonical`, `hreflang` con `x-default` (el idioma por defecto), Open Graph y `twitter:card`. El `hreflang` del `<head>` reutiliza lo que ya calculaba el selector de idioma (`translations` de posts y tags; en el resto, cambiar el prefijo), así que un post sin traducción no apunta a una página que no existe. Se agregó `description` opcional al schema de `posts`, usado en meta, Open Graph y feed; si falta, el meta usa la descripción del sitio.
+**Razón**: lo mínimo que cumple el ítem sin inventar texto de Mauricio: la descripción del post la escribe él y, mientras no esté, la del sitio es un respaldo razonable.
+**Descartado**: imagen Open Graph; el contenido completo del post en el feed; sufijo con el nombre del sitio en `<title>`; una página `/` en el sitemap.
+**Por qué se descartó**: la imagen Open Graph es una pieza de diseño que no existe todavía (las tarjetas salen sin imagen, `twitter:card` es `summary`). El contenido completo en el feed pide `markdown-it` y `sanitize-html` para un blog sin posts; título, descripción y enlace bastan. El sufijo cambia el título de pestaña que ya aprobó Mauricio, sin que lo haya pedido. `/` es solo un redirect a `/es/` y no se lista.
+**Pendiente conocido**: auditar el sitio desplegado con `firecrawl-seo-audit` tras el próximo push. `og:locale` quedó en `es_CL` y `en_US`.

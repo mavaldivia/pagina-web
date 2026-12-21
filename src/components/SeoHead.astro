@@ -1,0 +1,76 @@
+---
+import { siteName } from '../lib/site';
+import {
+  defaultLang,
+  languages,
+  switchLangPath,
+  useTranslations,
+  type Lang,
+} from '../i18n/ui';
+
+interface Props {
+  title: string;
+  lang: Lang;
+  description?: string;
+  type?: 'website' | 'article';
+  publishedTime?: Date;
+  translations?: Partial<Record<Lang, string>>;
+}
+
+const {
+  title,
+  lang,
+  description,
+  type = 'website',
+  publishedTime,
+  translations,
+} = Astro.props;
+const t = useTranslations(lang);
+const metaDescription = description ?? t('site.description');
+const absolute = (path: string) => new URL(path, Astro.site).href;
+
+// Sin `translations` la página existe en los dos idiomas; con `translations` (posts) solo valen las que existen.
+const alternates = languages.flatMap((l) => {
+  const path =
+    l === lang
+      ? Astro.url.pathname
+      : translations
+        ? translations[l]
+        : switchLangPath(Astro.url.pathname, l);
+  return path ? [{ lang: l, href: absolute(path) }] : [];
+});
+const xDefault =
+  alternates.find((a) => a.lang === defaultLang) ?? alternates[0];
+const ogLocale: Record<Lang, string> = { es: 'es_CL', en: 'en_US' };
+---
+
+<meta name="description" content={metaDescription} />
+<link rel="canonical" href={absolute(Astro.url.pathname)} />
+{alternates.map((a) => (
+  <link rel="alternate" hreflang={a.lang} href={a.href} />
+))}
+<link rel="alternate" hreflang="x-default" href={xDefault.href} />
+<link
+  rel="alternate"
+  type="application/rss+xml"
+  title={siteName}
+  href={`/${lang}/rss.xml`}
+/>
+<meta property="og:site_name" content={siteName} />
+<meta property="og:type" content={type} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={metaDescription} />
+<meta property="og:url" content={absolute(Astro.url.pathname)} />
+<meta property="og:locale" content={ogLocale[lang]} />
+{alternates
+  .filter((a) => a.lang !== lang)
+  .map((a) => (
+    <meta property="og:locale:alternate" content={ogLocale[a.lang]} />
+  ))}
+{publishedTime && (
+  <meta
+    property="article:published_time"
+    content={publishedTime.toISOString()}
+  />
+)}
+<meta name="twitter:card" content="summary" />

@@ -13,6 +13,8 @@ const es = {
   'category.books': 'Libros',
   'nav.about': 'Sobre mí',
   'nav.posts': 'Posts',
+  'site.description':
+    'Lo que voy aprendiendo de machine learning, algoritmos, IA, finanzas personales, mi trabajo y los libros que leo.',
   'home.title': 'Hola, soy Mauricio',
   'home.intro1':
     'Soy ingeniero civil industrial y trabajo con datos, automatización e IA. No me considero experto en nada: me gusta estar aprendiendo cosas nuevas todo el tiempo, y este blog es donde dejo por escrito lo que voy entendiendo.',
@@ -54,6 +56,8 @@ const en: Record<UiKey, string> = {
   'category.books': 'Books',
   'nav.about': 'About',
   'nav.posts': 'Posts',
+  'site.description':
+    'What I’m learning about machine learning, algorithms, AI, personal finance, my work and the books I read.',
   'home.title': "Hi, I'm Mauricio",
   'home.intro1':
     "I'm an industrial engineer and I work with data, automation and AI. I don't consider myself an expert in anything: I like learning new things all the time, and this blog is where I write down what I'm starting to understand.",

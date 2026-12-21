@@ -21,9 +21,6 @@
   - Mauricio: escribir o elegir el tema del primer post.
   - Skills: `/egm-review-loop` sobre el post en ES y EN contra "Lo que no hay que hacer" de `voz_y_estilo.md` (lo que delata a una IA); `/firecrawl` (`search`, `scrape`) para fuentes públicas del tema y `firecrawl-qa` sobre el post ya desplegado (links, móvil, consola).
   - `[dep: T2]` el texto de los posts sale con la voz ya calibrada.
-- [ ] **[C4] RSS por idioma, sitemap y SEO**: feed por idioma, `sitemap.xml`, metadatos Open Graph y `hreflang`. (I:6 C:2 H:4 → 2.45) `[dep: F3, C2]`
-  - Claude: implementar, con `site` en `astro.config` apuntando a `https://ni-tan-programador.vercel.app` (hoy no está definido).
-  - Skills: `/firecrawl` (`developer-index`) para la doc vigente de `@astrojs/sitemap`, `@astrojs/rss` y `hreflang` en Astro 7 antes de implementar; `firecrawl-seo-audit` sobre el sitio desplegado para revisar títulos, canónicos, Open Graph y `hreflang`.
 - [ ] **[C3] Página de libros**: estantería con leyendo/leído, autor y nota, enlazada a la reseña. (I:5 C:3 H:3 → 1.29) `[dep: C2]`
   - Claude: implementar.
   - Skills: `/firecrawl` (`search`, `scrape`) para traer los datos públicos de cada libro (autor, año, portada) en vez de tipearlos; la nota y la reseña son de Mauricio y no se rellenan.
@@ -52,5 +49,5 @@
 - [ ] **[D2] Dominio propio (pospuesto, sin fecha)**: hoy el blog vive en `ni-tan-programador.vercel.app`. El nombre ya está decidido ("Ni Tan Programador", ver `done.md`); falta decidir si se compra dominio. (I:4 C:2 H:3 → 1.73)
   - Costo de referencia, a verificar al comprar: `.cl` unos US$11,5 al año con IVA según la [tabla de NIC Chile](https://nic.cl/dominios/fees-usd.html) (vigente desde nov 2023; un calculador de terceros lo pone en $9.940 + IVA); `.com` unos US$10,5 al año en Cloudflare Registrar, con la renovación al mismo precio, y más caro en otros registradores como Namecheap, donde la renovación sube.
   - Mauricio: decidir si compra el dominio y cuál (`.cl` o `.com`).
-  - Claude: apuntar el dominio en Vercel `[dep: D1]`; si cambia la URL, revisar que `[C4]` (sitemap, RSS, `hreflang`) use la nueva.
+  - Claude: apuntar el dominio en Vercel `[dep: D1]`; si cambia la URL, actualizar `site` en `astro.config.mjs` y la línea `Sitemap` de `public/robots.txt` (sitemap, RSS y `hreflang` salen de `site`).
   - Skills: `/firecrawl` (`search`, `scrape`) para verificar los precios vigentes en nic.cl y Cloudflare Registrar antes de que decidas, que es lo que pide "a verificar al comprar".

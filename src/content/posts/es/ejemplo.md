@@ -1,5 +1,6 @@
 ---
 title: '[Mauricio: título del post]'
+description: '[Mauricio: descripción corta del post, para buscadores y el feed]'
 date: 2026-12-11
 category: ml-ai
 tags: [ejemplo]

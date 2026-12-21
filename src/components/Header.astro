@@ -1,6 +1,7 @@
 ---
 import { categoryPath } from '../i18n/posts';
 import { categories } from '../lib/categories';
+import { siteName } from '../lib/site';
 import {
   languages,
   switchLangPath,
@@ -39,7 +40,7 @@ const langHref = (l: Lang) => {
 <header class="border-b border-line">
   <div class="mx-auto flex w-full max-w-page flex-wrap items-center justify-between gap-x-8 gap-y-4 px-6 py-5">
     <a href={`/${lang}/`} class="font-semibold tracking-tight">
-      Ni Tan Programador
+      {siteName}
     </a>
     <nav
       aria-label={t('nav.label')}

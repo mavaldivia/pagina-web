@@ -26,7 +26,14 @@ const { Content } = await render(post);
 const translations = await getPostTranslations(post);
 ---
 
-<BaseLayout lang={lang} title={post.data.title} translations={translations}>
+<BaseLayout
+  lang={lang}
+  title={post.data.title}
+  description={post.data.description}
+  type="article"
+  publishedTime={post.data.date}
+  translations={translations}
+>
   <article class="max-w-reading">
     <p class="label text-muted">
       <time datetime={post.data.date.toISOString()}>
