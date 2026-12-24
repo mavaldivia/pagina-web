@@ -35,7 +35,7 @@
 
 - [ ] **[T2] Calibrar la voz del blog**: afinar `_contexto_global/voz_y_estilo.md` con textos tuyos y probarlo con un párrafo de prueba antes del primer post. (I:9 C:2 H:9 → 4.50)
   - Mauricio: pasar 3-5 textos escritos sin IA (apuntes, correos largos, mensajes, posts o notas de libros) y comentar los párrafos de prueba.
-  - Claude: guardar los fragmentos representativos en `docs/voz_muestras.md`, escribir 2 variantes de un párrafo sobre un tema tuyo y registrar tu feedback en `voz_y_estilo.md`.
+  - Claude: guardar los fragmentos representativos en `_contexto_global/voz_muestras_personales.md` (solo local, el repo es público; ver `docs/decisiones.md`, 2026-12-23), escribir 2 variantes de un párrafo sobre un tema tuyo y registrar tu feedback en `voz_y_estilo.md`.
   - Skills: `/egm-review-loop` sobre los párrafos de prueba contra el estándar de `voz_y_estilo.md`, para sacar lo que delata a una IA antes de que Mauricio los lea; `/firecrawl` (`scrape`) solo si Mauricio pasa URLs de textos suyos públicos, para guardarlos en `docs/voz_muestras.md`.
 
 ### Otros

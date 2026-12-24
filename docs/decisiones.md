@@ -235,3 +235,12 @@ Objetivo: que Claude no proponga en la sesión 10 lo que se descartó en la sesi
 **Razón**: lo que ya se ve lo cubre la entrada de la página, y sin JS o con `prefers-reduced-motion` no queda contenido escondido.
 **Descartado**: ocultar por CSS todo lo marcado, como en `[data-reveal]`; transición de elemento compartido (`transition:name`) entre el listado y el post.
 **Por qué se descartó**: ocultar por CSS suma un segundo fundido sobre lo visible y depende de que el script corra; la transición compartida la dejó fuera Mauricio por ahora.
+
+---
+
+## 2026-12-23 — Muestras de voz: se guardan fuera del repo
+
+**Elegido**: los textos personales que Mauricio pasa para calibrar la voz (T2) van en `_contexto_global/voz_muestras_personales.md`, que no está en ningún repo. En el repo solo quedan las observaciones de estilo, en `voz_y_estilo.md`, que también es local.
+**Razón**: el repo es público y los textos hablan de su carrera y de su familia.
+**Descartado**: `docs/voz_muestras.md` dentro del repo, con el texto completo o recortado.
+**Por qué se descartó**: una vez en un commit queda en el historial público, aunque se borre después. Si más adelante pasa textos públicos o poco personales, esos sí pueden ir al repo.

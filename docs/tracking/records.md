@@ -168,3 +168,10 @@ Mauricio: Preguntó si `auto/20261221-1825` era la primera rama extra del proyec
 Claude: Confirmó con `git branch -a` y el historial que es la primera: solo existen `main` y esa rama, y todo lo anterior se hizo directo en `main`. Explicó que Claude Code trabaja en la rama activa y que solo `/independencia` crea una `auto/` a propósito, para que `main` (producción en Vercel) no se toque si algo sale mal. Sobre el merge: dijo que no hay nada técnico por revisar y que quedan tres cosas de Mauricio: leer los textos nuevos de la interfaz, mirar `/es/category/books/` y `/es/books/` en `dev`, y decidir si se publica una estantería vacía. Ofreció levantar `npm run dev` y unir con fast-forward cuando dé el visto bueno.
 Mauricio: Invocó `/guardar` otra vez.
 (Cierre: 2026-12-21 20:10)
+
+## SECCIÓN 25
+Mauricio: pidió `/todos`, eligió la sección Contenido (C5) y luego preguntó en cuál ítem le pedía textos suyos. Después pasó un texto personal escrito sin IA para calibrar la voz (T2).
+Claude: le indicó que era T2 y le mostró sus labores. Del texto sacó observaciones de estilo (puntos suspensivos como enlace, repetición para fijar, antes y hoy con cifras) y las anotó en `voz_y_estilo.md`. Avisó que el repo es público y que el texto era muy personal, y ofreció tres opciones para guardar las muestras.
+Mauricio: eligió guardarlas solo local.
+Claude: dejó el texto en `_contexto_global/voz_muestras_personales.md` (fuera de cualquier repo), cambió la labor de T2 en `todos.md` para apuntar ahí y registró la decisión en `docs/decisiones.md`. T2 sigue pendiente: faltan 2 a 4 textos más y un tema para el párrafo de prueba.
+(Cierre: 2026-12-23 21:29)
